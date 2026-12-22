@@ -1,5 +1,5 @@
 # Gera as tabelas da versão final do TCC em dados_tcc/ a partir de pdad_tipologia_cluster/resultados/M2_semEscadas_K3.
-# Ajuste R e D (caminhos) antes de rodar.
+# Base: pdad_tipologia_cluster v1.1.0 (DOI 10.5281/zenodo.24950436). Ajuste R e D (caminhos) antes de rodar.
 import pandas as pd, re, sys
 R='/home/claude/pdad_tipologia_cluster/resultados/M2_semEscadas_K3/'
 D='/home/claude/prototipo_tcc/dados_tcc/'

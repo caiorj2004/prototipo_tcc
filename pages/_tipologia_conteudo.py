@@ -249,7 +249,7 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background", children=[
         dcc.Tab(label='Variação e espaço', value='var'), dcc.Tab(label='Conectividade e pilotos', value='pilotos'), dcc.Tab(label='Apoio à produção', value='apoio'),
     ]),
     html.Div(id='conteudo-tip', className="mt-6 flex flex-col gap-6"),
-    rodape_fonte(["Fonte: PDAD Rural 2022 (IPE-DF). Cálculos do TCC, com ponderação amostral. Tabelas agregadas por segmento, sem microdados. Código e resultados: ",
+    rodape_fonte(["Fonte: PDAD Rural 2022 (IPE-DF). Cálculos do TCC, com ponderação amostral. Tabelas agregadas por segmento, sem microdados. Código e resultados (v1.1.0): ",
                   html.A("doi.org/10.5281/zenodo.24373560", href=DOI, target="_blank", className="underline"), "."]),
 ])
 
