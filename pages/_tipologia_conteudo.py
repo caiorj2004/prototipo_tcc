@@ -3,7 +3,7 @@ import re
 import numpy as np, pandas as pd
 import plotly.graph_objects as go
 from dash import html, dcc, Input, Output, callback
-from data_pipeline_tcc import tipologia, COR_GRUPO, COR_NEUTRA, ROTULO_VAR
+from data_pipeline_tcc import tipologia, tipologia_final, COR_GRUPO, COR_NEUTRA, ROTULO_VAR
 from pages._comum import cabecalho, cartao, kpi, aviso, grafico, tabela, rodape_fonte
 
 
@@ -13,6 +13,9 @@ NOME = {g: f"{g} · {G.loc[g, 'nome']}" for g in G.index}
 PERFIL = T['perfil_grupos']
 SEG = T['segmentos']
 tot = T['totais'].iloc[0]
+F = tipologia_final()
+DOI = 'https://doi.org/10.5281/zenodo.24373560'
+_v = lambda x, d=1: f"{x:.{d}f}".replace('.', ',')
 
 # ---------------- mapa
 def _poligonos(caminho):
@@ -141,6 +144,94 @@ def secao_estabilidade():
         cartao("Escolha de K: silhueta e estabilidade", grafico(fig, 320)),
     ]
 
+
+# ---------------- variação e espaço (TCC, cap. 6)
+def secao_variacao():
+    if not F: return [aviso("Tabelas desta aba não encontradas em dados_tcc/.", "Dados indisponíveis")]
+    v = F['variancia']
+    fig = go.Figure()
+    for col, nome, cor in (('ra', 'RA', '#1b4965'), ('subpop', 'Subpopulação', '#e0a43f'), ('segmento', 'Segmento (RA × subpop.)', '#62b6cb'), ('dentro', 'Dentro do segmento', '#c9cfcb')):
+        fig.add_trace(go.Bar(y=v.indicador, x=v[col], orientation='h', name=nome, marker_color=cor, hovertemplate='%{y}<br>' + nome + ': %{x:.1f}%<extra></extra>',
+                             visible=True if col != 'segmento' else 'legendonly'))
+    fig.update_layout(barmode='group', yaxis=dict(autorange='reversed'), xaxis_title='% da variância entre domicílios', legend=dict(orientation='h', y=-0.15))
+    icc = F['icc_escores'].copy()
+    t_icc = pd.DataFrame({'Componente (nos 49 segmentos)': icc.componente, 'R² da RA (%)': icc.r2_ra.map(_v), 'R² da subpop. (%)': icc.r2_sub.map(_v), 'ICC da RA': icc.icc_ra.map(lambda x: _v(x, 2))})
+    m = F['moran']
+    mp = m.pivot(index='variavel', columns='vizinhanca', values=['I', 'p'])
+    t_m = pd.DataFrame({'Variável (média por RA)': mp.index,
+                        'Moran I (Queen)': [f"{_v(mp.loc[i, ('I', 'Queen')], 2)} (p = {_v(mp.loc[i, ('p', 'Queen')], 3)})" for i in mp.index],
+                        'Moran I (k-NN, k=4)': [f"{_v(mp.loc[i, ('I', 'k-NN (k=4)')], 2)} (p = {_v(mp.loc[i, ('p', 'k-NN (k=4)')], 3)})" for i in mp.index]})
+    j = F['joincount'].iloc[0]
+    return [
+        html.Div(className="grid grid-cols-1 md:grid-cols-3 gap-4", children=[
+            kpi("5,7% · 12,0%", "da variância média entre domicílios está na RA e no segmento"),
+            kpi("82,1%", "está entre domicílios do mesmo segmento"),
+            kpi(f"{int(j.vinculos_mesmo_grupo)} vs {_v(j.esperado_nulo)}", f"vínculos entre RAs vizinhas do mesmo grupo (observado vs nulo; p = {_v(j.p_perm, 3)})"),
+        ]),
+        aviso("O território, e não a rubrica de subpopulação, é o que mais organiza a infraestrutura (água, saneamento, pavimentação). Mesmo assim, 68% a 97% da variação "
+              "está entre domicílios do mesmo segmento: a tipologia descreve uma parte pequena da variação e não descreve cada domicílio.", "Leitura"),
+        cartao("Variância dos indicadores por nível (domicílios)", grafico(fig, 420),
+               nota="Razões de somas de quadrados (ANOVA) sobre os 5.075 domicílios. Clique na legenda para mostrar o segmento (RA × subpopulação)."),
+        cartao("Escores dos componentes: RA, subpopulação e correlação intraclasse", tabela(t_icc),
+               nota="O R² da RA é inflado (24 níveis para 49 observações); o ICC do modelo misto é mais informativo."),
+        cartao("Autocorrelação espacial (I de Moran global, 999 permutações)", tabela(t_m),
+               nota="Unidade = RA, média ponderada pelos domicílios expandidos. Sem correção para múltiplas comparações; resultados dependem da vizinhança."),
+    ]
+
+# ---------------- conectividade e territórios piloto
+PILOTOS = ['Santa Maria', 'Gama', 'Paranoá']
+
+def secao_pilotos():
+    if not F: return [aviso("Tabelas desta aba não encontradas em dados_tcc/.", "Dados indisponíveis")]
+    af = F['af_componentes'].sort_values('D4')
+    fig = go.Figure(go.Bar(y=af.ra, x=af.D4, orientation='h', marker_color=[COR_GRUPO.get(g, COR_NEUTRA) for g in af.grupo],
+                           hovertemplate='%{y}<br>Escore de conectividade: %{x:.2f}<extra></extra>'))
+    fig.update_layout(xaxis_title='Escore de conectividade (D4) na Agricultura Familiar', yaxis=dict(autorange='reversed'))
+    for g in G.index:
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode='markers', marker=dict(size=12, color=COR_GRUPO[g]), name=NOME[g], hoverinfo='skip'))
+    fig.update_layout(legend=dict(orientation='h', y=-0.15))
+    d = SEG[SEG.ra.isin(PILOTOS)].sort_values(['ra', 'subpopulacao'])
+    t = pd.DataFrame({'RA': d.ra, 'Subpopulação': d.subpopulacao, 'Grupo': d.grupo, 'Amostra (dom.)': d.amostra_n, 'Dom. expandidos': d.dom_expandidos,
+                      'Renda pc (R$)': d.renda_pc, 'Água %': d.agua, 'Saneamento %': d.saneamento, 'Pavimentação %': d.pavimentacao, 'Banda larga %': d.banda_larga, 'Coligação': d.coligacao.round(2)})
+    return [
+        aviso("Gama, Paranoá e Santa Maria são as RAs da pesquisa de campo do grupo Agrotec. Santa Maria tem um único segmento na amostra (Agricultura Empresarial); "
+              "Gama e Paranoá têm segmentos em dois grupos cada, com grande distância interna na água e na pavimentação.", "Territórios piloto"),
+        cartao("Conectividade da agricultura familiar por RA (escore D4)", grafico(fig, 460),
+               nota="Escore do componente tecnológico-conectividade, por RA, na subpopulação Agricultura Familiar. Cor = grupo do segmento. Os escores contínuos devem ser preferidos aos rótulos de grupo."),
+        cartao("Segmentos das RAs piloto", tabela(t), nota="Coligação: proporção das repetições do bootstrap em que o segmento fica no mesmo grupo do grupo de referência."),
+    ]
+
+# ---------------- apoio à produção (exploratório)
+ROT_APOIO = [('incentivo', 'Incentivo à produção (já recebeu)'), ('Pronaf', 'Pronaf (entre os beneficiários)'), ('ATER', 'ATER (entre os beneficiários)'),
+             ('Fomento', 'Fomento rural (entre os beneficiários)'), ('FCO', 'FCO (entre os beneficiários)'), ('outorga', 'Outorga de uso da água'),
+             ('beneficio', 'Benefício de programa social'), ('pediu_auxilio', 'Pediu auxílio governamental (via internet)'), ('cnpj', 'Possui CNPJ (ocupados)'),
+             ('pix', 'Transações financeiras pela internet (PIX)'), ('curso_agr', 'Curso profissional agrícola em andamento')]
+
+def secao_apoio():
+    if not F: return [aviso("Tabelas desta aba não encontradas em dados_tcc/.", "Dados indisponíveis")]
+    a = F['apoio_grupo']; kw = F['apoio_kw'].set_index('var')
+    linhas = []
+    for v, rot in ROT_APOIO:
+        r = {'Indicador (%)': rot}
+        for g in ['A', 'B', 'C', 'Total']:
+            x = a[(a['var'] == v) & (a.grupo == g)]
+            if len(x):
+                x = x.iloc[0]; r[g if g != 'Total' else 'Total'] = _v(x.p) + ('ᵃ' if x.k < 30 and v in ('Pronaf', 'ATER', 'Fomento', 'FCO') else '')
+        r['Kruskal-Wallis (p)'] = _v(kw.loc[v, 'p'], 3) if v in kw.index else '—'
+        linhas.append(r)
+    ic = a[(a['var'] == 'incentivo')].set_index('grupo')
+    fig = go.Figure(go.Bar(x=[NOME[g] for g in G.index], y=[ic.loc[g, 'p'] for g in G.index], marker_color=[COR_GRUPO[g] for g in G.index],
+                           error_y=dict(type='data', symmetric=False, array=[ic.loc[g, 'hi'] - ic.loc[g, 'p'] for g in G.index], arrayminus=[ic.loc[g, 'p'] - ic.loc[g, 'lo'] for g in G.index]),
+                           hovertemplate='%{x}<br>%{y:.1f}% (IC 95%)<extra></extra>'))
+    fig.update_layout(yaxis_title='% de domicílios que já receberam incentivo')
+    return [
+        aviso("Leitura exploratória. O acesso a incentivo e a assistência técnica é baixo no rural do DF como um todo (5,5% dos domicílios; 318 beneficiários), "
+              "e a PDAD Rural não tem a precisão necessária para compará-lo entre territórios. As diferenças entre grupos não são conclusivas.", "Atenção"),
+        cartao("Incentivo à produção por grupo", grafico(fig, 340), nota="Barras de erro: IC 95%. Proporções ponderadas entre respostas válidas."),
+        cartao("Apoio à produção, acesso a programas e a mercado, por grupo", tabela(pd.DataFrame(linhas)),
+               nota="ᵃ Menos de 30 domicílios beneficiários: leitura apenas indicativa. Kruskal-Wallis entre os segmentos (sem correção para comparações múltiplas)."),
+    ]
+
 # ---------------- layout
 layout = html.Div(className="w-full p-6 md:p-8 bg-background", children=[
     cabecalho("Tipologia dos Territórios Rurais do DF",
@@ -155,9 +246,11 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background", children=[
     dcc.Tabs(id='tabs-tip', value='mapa', className="mt-6", children=[
         dcc.Tab(label='Mapa e grupos', value='mapa'), dcc.Tab(label='Perfil dos grupos', value='perfil'), dcc.Tab(label='Segmentos', value='seg'),
         dcc.Tab(label='Modelos', value='modelos'), dcc.Tab(label='Estabilidade', value='estab'),
+        dcc.Tab(label='Variação e espaço', value='var'), dcc.Tab(label='Conectividade e pilotos', value='pilotos'), dcc.Tab(label='Apoio à produção', value='apoio'),
     ]),
     html.Div(id='conteudo-tip', className="mt-6 flex flex-col gap-6"),
-    rodape_fonte("Fonte: PDAD Rural 2022 (IPE-DF). Cálculos do TCC, com ponderação amostral. Tabelas agregadas por segmento, sem microdados."),
+    rodape_fonte(["Fonte: PDAD Rural 2022 (IPE-DF). Cálculos do TCC, com ponderação amostral. Tabelas agregadas por segmento, sem microdados. Código e resultados: ",
+                  html.A("doi.org/10.5281/zenodo.24373560", href=DOI, target="_blank", className="underline"), "."]),
 ])
 
 def _mapa_conteudo():
@@ -185,6 +278,9 @@ def troca_aba(v):
     if v == 'perfil': return perfil_secao()
     if v == 'seg': return _seg_conteudo()
     if v == 'modelos': return secao_modelos()
+    if v == 'var': return secao_variacao()
+    if v == 'pilotos': return secao_pilotos()
+    if v == 'apoio': return secao_apoio()
     return secao_estabilidade()
 
 @callback(Output('graf-seg', 'children'), Output('tab-seg', 'children'), Input('f-grupo', 'value'), Input('f-ra', 'value'))

@@ -42,6 +42,14 @@ def tipologia():
     return t
 
 @lru_cache(maxsize=None)
+def tipologia_final():
+    """Tabelas da versão final do TCC (variância, espaço, AF, apoio à produção). Vazio se os CSVs não existirem."""
+    nomes = ('variancia', 'icc_escores', 'moran', 'joincount', 'af_componentes', 'apoio_grupo', 'apoio_kw')
+    if not all((PASTA / f'tipologia_{k}.csv').exists() for k in nomes):
+        return {}
+    return {k: _ler(f'tipologia_{k}.csv') for k in nomes}
+
+@lru_cache(maxsize=None)
 def pdad():
     d = {k: _ler(f'pdad_{k}.csv') for k in ('subpopulacao', 'ra', 'faixa_etaria', 'piramide', 'renda_resumo', 'renda_escolaridade',
                                            'renda_beneficio', 'renda_sem_renda', 'indicadores_subpopulacao', 'totais', 'segmentos', 'spearman_segmentos')}

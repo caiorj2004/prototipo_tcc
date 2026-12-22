@@ -36,6 +36,29 @@ def test_numeros_tcc():
     assert len(t['segmentos']) == 49
     assert t['grupos'].n_seg.tolist() == [12, 20, 17]
     assert int(t['totais'].iloc[0].amostra) == 5067
+    assert int(t['totais'].iloc[0].dom) == 66482
+
+def test_tabelas_tcc_final():
+    """Valores das tabelas da versão final do TCC (Tab. 9, 19 e Moran/join count)."""
+    from data_pipeline_tcc import tipologia_final
+    F = tipologia_final()
+    assert F, 'CSVs da versão final ausentes'
+    v = F['variancia'].set_index('indicador')
+    assert v.loc['Água da rede', ['ra', 'subpop', 'segmento', 'dentro']].tolist() == [18.1, 2.1, 32.3, 67.7]
+    j = F['joincount'].iloc[0]
+    assert (int(j.vinculos_mesmo_grupo), round(float(j.esperado_nulo), 1), round(float(j.p_perm), 3)) == (19, 13.6, 0.046)
+    m = F['moran'].query("variavel == 'Infraestrutura pública (D3 PC1)' and vizinhanca == 'Queen'").iloc[0]
+    assert (round(m.I, 2), round(m.p, 3)) == (0.34, 0.005)
+    a = F['apoio_grupo']
+    inc = a[a['var'] == 'incentivo'].set_index('grupo').p.round(1)
+    assert inc.to_dict() == {'A': 2.9, 'B': 6.2, 'C': 6.3, 'Total': 5.5}
+    af = F['af_componentes']
+    assert len(af) == 12 and set(af.grupo) == {'A', 'B', 'C'}
+
+def test_abas_tipologia_final():
+    from pages import _tipologia_conteudo as c
+    for f in (c.secao_variacao, c.secao_pilotos, c.secao_apoio):
+        assert len(f()) >= 3
 
 def test_export_mcdr_top15_sao_as_maiores():
     """O CSV de instituições financeiras deve trazer as 15 MAIORES, como o gráfico."""
