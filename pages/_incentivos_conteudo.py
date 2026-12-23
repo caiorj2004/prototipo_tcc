@@ -212,6 +212,9 @@ def secao_visao():
             html.Li("Não prevê o tipo de programa numa RA fora da amostra: isso depende da oferta local (escritórios, equipes, projetos), que a PDAD não mede."),
             html.Li("Não substitui o levantamento de campo: as previsões para os territórios piloto devem ser conferidas com os dados coletados."),
         ])),
+        aviso(f"os números desta página não são os da aba Apoio à produção de /tipologia (5,5% e 318 beneficiários). Lá, a base são os 4.926 domicílios com resposta válida sobre incentivo. "
+              f"Aqui, a base são os {_n(TOT.domicilios)} domicílios próprios com todas as covariáveis do modelo, dos quais {_n(TOT.eventos)} receberam incentivo "
+              f"({_p(TOT.taxa_ponderada)} ponderado). Os dois recortes são válidos, mas respondem a universos diferentes.", "Base de cálculo"),
         aviso("protótipo em revisão pela orientadora. Números e textos podem mudar.", "Status"),
     ]
 
