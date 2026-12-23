@@ -1,0 +1,11 @@
+tipo,item,media,inf,sup,p_pos
+correlacao,Crédito × ATER,-0.018,-0.487,0.451,0.474
+correlacao,Crédito × Fomento,0.267,-0.313,0.801,0.824
+correlacao,Crédito × Outro,0.379,-0.098,0.837,0.928
+correlacao,ATER × Fomento,0.359,-0.124,0.864,0.899
+correlacao,ATER × Outro,0.324,-0.161,0.776,0.889
+correlacao,Fomento × Outro,0.348,-0.232,0.845,0.875
+desvio_segmento,Crédito,0.876,0.417,1.32,
+desvio_segmento,ATER,1.383,0.785,1.973,
+desvio_segmento,Fomento,1.072,0.304,1.9,
+desvio_segmento,Outro,0.777,0.303,1.302,

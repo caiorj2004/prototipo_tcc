@@ -50,3 +50,10 @@ O backend (ingestão e processamento Pandas) deve extrair dados de quatro fontes
 - Territórios piloto do grupo Agrotec: Santa Maria, Gama e Paranoá.
 - Rótulo de subpopulação exibido: "Moradia e Lazer" (a base chama "Características Urbanas").
 - Associações, não causalidade. Os testes (`tests/test_smoke.py`) conferem esses números.
+
+## 7. Protótipo do modelo bayesiano de incentivos (`/incentivos`)
+- Página `pages/incentivos.py` (conteúdo em `pages/_incentivos_conteudo.py`), alimentada por `dados_tcc/bayes_*.csv` via `data_pipeline_tcc.bayes()`. Origem: notebook v3 (`P2_v3_Incentivos_Bayes.ipynb`, seção 16), continuação do trabalho final de Inferência Bayesiana (P2); cópia para o app com `tools/gerar_tabelas_bayes.py`.
+- Status: **protótipo em revisão pela orientadora**. Não chamar de resultado final.
+- Base: 3.316 domicílios próprios, 227 com incentivo (6,1% ponderado), 49 segmentos, 23 RAs. Etapa 2: 199 com programa conhecido (crédito 76, ATER 61, fomento 17, outro 45) e 28 "não sabe qual".
+- Modelo exibido: **S1** (domicílio + segmento). O S1e (com escritórios da Emater) é sensibilidade. A P2 aparece só na aba "Evolução e validação" (não prevê RAs novas melhor que a taxa média).
+- Leituras obrigatórias: associações, não causalidade; os escores da PCA do TCC não melhoram a previsão; crédito e ATER são independentes nos territórios; o tipo de programa não é previsível numa RA nova; a composição por programa só vale para as RAs da amostra.

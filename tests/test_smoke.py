@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app import app, server  # noqa: E402
 import subprocess, os, tempfile
 
-ROTAS = ['/', '/ibge', '/cnpo', '/caf', '/credito-rural', '/tipologia', '/pdad-rural']
+ROTAS = ['/', '/ibge', '/cnpo', '/caf', '/credito-rural', '/tipologia', '/pdad-rural', '/incentivos']
 
 def test_rotas():
     c = server.test_client()
@@ -17,7 +17,7 @@ def test_sem_dados_tcc():
     """Sem dados_tcc/ o app sobe e as páginas do TCC mostram aviso (não derrubam o app)."""
     vazio = tempfile.mkdtemp()
     cod = ("import sys; sys.path.insert(0, %r); from app import server; c = server.test_client();"
-           "r = [c.get(p).status_code for p in ('/', '/tipologia', '/pdad-rural')]; assert r == [200, 200, 200], r; print('ok')") % str(Path(__file__).resolve().parent.parent)
+           "r = [c.get(p).status_code for p in ('/', '/tipologia', '/pdad-rural', '/incentivos')]; assert r == [200, 200, 200, 200], r; print('ok')") % str(Path(__file__).resolve().parent.parent)
     out = subprocess.run([sys.executable, '-c', cod], env={**os.environ, 'DADOS_TCC_DIR': vazio}, capture_output=True, text=True)
     assert out.returncode == 0 and 'ok' in out.stdout, out.stderr[-500:]
 
@@ -132,3 +132,23 @@ def test_caf_renda_por_ufpa_bate_com_a_base():
 
 if __name__ == '__main__':
     test_rotas(); test_callbacks_tcc(); test_numeros_tcc(); test_export_mcdr_top15_sao_as_maiores(); test_export_caf_percapita_difere_do_total(); test_caf_posicao_mensal_nao_e_somada(); test_caf_donut_pf_pj_usa_so_contagens(); test_caf_renda_por_ufpa_bate_com_a_base(); test_cnpo_posicao_mensal_nao_e_somada(); print('ok')
+
+
+def test_incentivos_bayes():
+    """Protótipo do modelo bayesiano: tabelas, números de referência e abas."""
+    from data_pipeline_tcc import bayes
+    b = bayes()
+    assert b, 'CSVs bayes_*.csv ausentes'
+    t = b['totais'].iloc[0]
+    assert (int(t.domicilios), int(t.eventos), int(t.segmentos), int(t.ras)) == (3316, 227, 49, 23)
+    assert (int(t.credito), int(t.ater), int(t.fomento), int(t.outro), int(t.desconhecidos)) == (76, 61, 17, 45, 28)
+    assert len(b['ra']) == 23 and len(b['segmentos']) == 49
+    assert b['ra'][['p_inf', 'p_algum', 'p_sup']].apply(lambda r: r.p_inf <= r.p_algum <= r.p_sup, axis=1).all()
+    comp = b['ra'][['comp_credito', 'comp_ater', 'comp_fomento', 'comp_outro']].sum(axis=1)
+    assert ((comp - 1).abs() < 1e-3).all()
+    v = b['validacao'].set_index('modelo')
+    assert v.loc['S1', 'cv_auc'] > v.loc['S0', 'cv_auc'] and v.loc['S1', 'cv_delta_p2'] > 0
+    from pages import _incentivos_conteudo as c
+    for aba in c.SECOES:
+        assert c.troca_aba(aba) is not None
+    assert c.filtra_seg(['Gama'], None) is not None

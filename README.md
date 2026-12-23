@@ -52,6 +52,9 @@ O dashboard é estruturado em uma aplicação multi-página (`dash.page_containe
 7. **PDAD Rural 2022 (`/pdad-rural`)**
    * Análise exploratória ponderada: amostra e população, pirâmide etária, renda, subpopulações e correlações.
 
+8. **Incentivos à produção · protótipo (`/incentivos`)**
+   * Modelo bayesiano hierárquico (PyMC) de quem já recebeu incentivo à produção e de qual programa (crédito, ATER, fomento), com previsões ponderadas por RA e segmento, territórios piloto e validação deixando uma RA de fora. Tabelas agregadas em `dados_tcc/bayes_*.csv`; protótipo em revisão.
+
 ## Dados e execução
 
 * **Parquet:** `python convert_to_parquet.py` converte as bases de `data/` (CAF, CNPO, MCDR, IBGE, Censo) para Parquet; os pipelines usam o Parquet quando existe e o arquivo original como alternativa (resultados idênticos). Os Parquets ficam no Git LFS.
@@ -96,4 +99,4 @@ aws s3 sync s3://dataieb-tcc-caio-agrotec/dados_tcc/ ./dados_tcc/               
 
 No Hugging Face Space, `dados_tcc/` vai dentro do repositório (o Space não acessa o S3). Teste rápido: `pip install pytest && pytest -q tests`.
 
-Sem `dados_tcc/` (ex.: ambiente sem dados no repositório), as páginas `/tipologia` e `/pdad-rural` mostram um aviso e o app continua de pé; basta sincronizar a pasta (S3) ou apontar `DADOS_TCC_DIR` e reiniciar.
+Sem `dados_tcc/` (ex.: ambiente sem dados no repositório), as páginas `/tipologia`, `/pdad-rural` e `/incentivos` mostram um aviso e o app continua de pé; basta sincronizar a pasta (S3) ou apontar `DADOS_TCC_DIR` e reiniciar.

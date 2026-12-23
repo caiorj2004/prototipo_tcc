@@ -1,0 +1,10 @@
+perfil,amostra,modelo,p_algum,p_inf,p_sup,comp_pronaf,comp_ater,comp_fomento,comp_outros,comp_credito,comp_outro
+Gama | Agricultura Familiar,5/55,P2 · Parte 1 (M2),0.084,0.024,0.149,,,,,,
+Gama | Agricultura Familiar,5/55,P2 · Parte 2 (multinomial final),0.076,,,0.303,0.329,0.079,0.289,,
+Gama | Agricultura Familiar,5/55,v3 (S1 + etapa 2),0.067,0.021,0.119,,0.32,0.075,,0.337,0.268
+Paranoá | Agricultura Familiar,24/144,P2 · Parte 1 (M2),0.152,0.097,0.211,,,,,,
+Paranoá | Agricultura Familiar,24/144,P2 · Parte 2 (multinomial final),0.147,,,0.333,0.306,0.075,0.286,,
+Paranoá | Agricultura Familiar,24/144,v3 (S1 + etapa 2),0.13,0.087,0.189,,0.337,0.074,,0.352,0.237
+Santa Maria | Agricultura Empresarial,0/6,P2 · Parte 1 (M2),0.037,0.0,0.111,,,,,,
+Santa Maria | Agricultura Empresarial,0/6,P2 · Parte 2 (multinomial final),0.053,,,0.321,0.377,0.057,0.264,,
+Santa Maria | Agricultura Empresarial,0/6,v3 (S1 + etapa 2),0.033,0.001,0.091,,0.538,0.062,,0.105,0.295

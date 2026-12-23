@@ -66,3 +66,16 @@ def centroide(caminho):
 def dados_disponiveis():
     """False quando a pasta dados_tcc/ não existe (ex.: ambiente sem dados no repositório, antes do sync do S3)."""
     return (PASTA / 'tipologia_grupos.csv').exists() and (PASTA / 'pdad_totais.csv').exists()
+
+BAYES = ('ra', 'segmentos', 'coef_etapa1', 'coef_etapa2', 'validacao', 'territorio_programas', 'perfis', 'totais')
+
+@lru_cache(maxsize=None)
+def bayes():
+    """Tabelas do protótipo do modelo bayesiano de incentivos (bayes_*.csv). Vazio se faltar algum arquivo.
+    Origem: notebook v3 (P2_v3_Incentivos_Bayes.ipynb, seção 16); só agregados por RA, segmento e coeficientes."""
+    if not all((PASTA / f'bayes_{k}.csv').exists() for k in BAYES):
+        return {}
+    b = {k: _ler(f'bayes_{k}.csv') for k in BAYES}
+    b['segmentos']['subpopulacao'] = _sub(b['segmentos']['subpopulacao'])
+    b['segmentos']['segmento'] = b['segmentos']['segmento'].str.replace('Características Urbanas', 'Moradia e Lazer')
+    return b

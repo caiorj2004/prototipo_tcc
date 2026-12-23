@@ -1,0 +1,40 @@
+variavel,rotulo,programa,media,inf,sup,p_pos
+escritura,Escritura registrada,Não crédito (contraste comum),-0.824,-1.651,-0.05,0.021
+produtor,Produtor rural independente,Não crédito (contraste comum),-0.501,-1.255,0.204,0.086
+cadunico,Inscrição no CadÚnico,Não crédito (contraste comum),-0.293,-1.028,0.53,0.224
+apos_rural,Aposentadoria rural,Não crédito (contraste comum),-0.183,-1.086,0.745,0.348
+log_renda_hh,"Renda domiciliar per capita (log, 1 DP)",Não crédito (contraste comum),-0.176,-0.662,0.251,0.217
+sub_empresarial,Subpop.: Agricultura Empresarial,Não crédito (contraste comum),0.405,-0.601,1.418,0.789
+sub_assentamento,Subpop.: Assentamento/Agrovila,Não crédito (contraste comum),0.464,-0.55,1.485,0.815
+sub_urbana,Subpop.: Moradia e Lazer,Não crédito (contraste comum),-0.475,-1.401,0.393,0.153
+pc_urb_formal,"Urbanização formal do segmento (escore PCA, 1 DP)",Não crédito (contraste comum),0.458,-0.135,1.081,0.936
+escritura,Escritura registrada,ATER,-0.714,-1.482,0.024,0.033
+escritura,Escritura registrada,Fomento,-0.993,-1.953,-0.09,0.012
+escritura,Escritura registrada,Outro,-0.887,-1.686,-0.134,0.01
+produtor,Produtor rural independente,ATER,-0.518,-1.192,0.159,0.068
+produtor,Produtor rural independente,Fomento,-0.419,-1.213,0.391,0.146
+produtor,Produtor rural independente,Outro,-0.638,-1.336,0.048,0.033
+cadunico,Inscrição no CadÚnico,ATER,-0.27,-1.029,0.436,0.242
+cadunico,Inscrição no CadÚnico,Fomento,-0.155,-1.041,0.742,0.344
+cadunico,Inscrição no CadÚnico,Outro,-0.49,-1.304,0.282,0.111
+apos_rural,Aposentadoria rural,ATER,-0.007,-0.843,0.927,0.492
+apos_rural,Aposentadoria rural,Fomento,-0.306,-1.507,0.772,0.315
+apos_rural,Aposentadoria rural,Outro,-0.26,-1.224,0.705,0.3
+log_renda_hh,"Renda domiciliar per capita (log, 1 DP)",ATER,-0.199,-0.579,0.218,0.162
+log_renda_hh,"Renda domiciliar per capita (log, 1 DP)",Fomento,-0.18,-0.624,0.306,0.218
+log_renda_hh,"Renda domiciliar per capita (log, 1 DP)",Outro,-0.161,-0.572,0.256,0.22
+sub_empresarial,Subpop.: Agricultura Empresarial,ATER,0.561,-0.386,1.524,0.875
+sub_empresarial,Subpop.: Agricultura Empresarial,Fomento,-0.012,-1.649,1.366,0.549
+sub_empresarial,Subpop.: Agricultura Empresarial,Outro,0.744,-0.245,1.762,0.93
+sub_assentamento,Subpop.: Assentamento/Agrovila,ATER,0.32,-0.59,1.352,0.743
+sub_assentamento,Subpop.: Assentamento/Agrovila,Fomento,1.105,-0.122,2.406,0.958
+sub_assentamento,Subpop.: Assentamento/Agrovila,Outro,0.13,-0.946,1.219,0.61
+sub_urbana,Subpop.: Moradia e Lazer,ATER,-0.648,-1.54,0.274,0.085
+sub_urbana,Subpop.: Moradia e Lazer,Fomento,-0.534,-1.55,0.514,0.151
+sub_urbana,Subpop.: Moradia e Lazer,Outro,-0.319,-1.281,0.601,0.244
+pc_urb_formal,"Urbanização formal do segmento (escore PCA, 1 DP)",ATER,0.604,0.12,1.126,0.992
+pc_urb_formal,"Urbanização formal do segmento (escore PCA, 1 DP)",Fomento,0.493,-0.072,1.136,0.95
+pc_urb_formal,"Urbanização formal do segmento (escore PCA, 1 DP)",Outro,0.325,-0.216,0.855,0.883
+escritorios,Escritórios da Emater na RA (1 DP),ATER,0.989,0.617,1.375,1.0
+escritorios,Escritórios da Emater na RA (1 DP),Fomento,0.44,-0.028,0.903,0.965
+escritorios,Escritórios da Emater na RA (1 DP),Outro,0.136,-0.269,0.513,0.748

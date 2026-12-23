@@ -1,0 +1,50 @@
+segmento,n_amostra,dom_expandidos,eventos,taxa_obs_pond,p_algum,p_inf,p_sup,comp_credito,comp_ater,comp_fomento,comp_outro,ra,subpopulacao,grupo,amostra_pequena
+Brazlândia | Agricultura Familiar,121,2663,14,0.1157,0.1173,0.0694,0.1705,0.4277,0.2979,0.0703,0.2041,Brazlândia,Agricultura Familiar,C,False
+Brazlândia | Assentamento/Agrovila,37,218,2,0.0541,0.0637,0.0186,0.126,0.3048,0.3196,0.177,0.1986,Brazlândia,Assentamento/Agrovila,C,False
+Brazlândia | Características Urbanas,177,2940,4,0.0226,0.0239,0.0071,0.0429,0.2384,0.4347,0.0942,0.2327,Brazlândia,Características Urbanas,A,False
+Ceilândia | Agricultura Empresarial,115,1398,3,0.0261,0.027,0.0076,0.0531,0.1644,0.4174,0.0614,0.3568,Ceilândia,Agricultura Empresarial,C,False
+Ceilândia | Agricultura Familiar,78,1716,8,0.1026,0.0992,0.05,0.1591,0.365,0.3235,0.0735,0.238,Ceilândia,Agricultura Familiar,C,False
+Fercal | Agricultura Empresarial,4,38,0,0.0,0.04,0.001,0.1117,0.2185,0.3871,0.0588,0.3357,Fercal,Agricultura Empresarial,B,True
+Fercal | Agricultura Familiar,25,446,0,0.0,0.0371,0.0015,0.0811,0.304,0.3943,0.0766,0.2251,Fercal,Agricultura Familiar,B,False
+Fercal | Assentamento/Agrovila,18,37,2,0.1111,0.1532,0.0435,0.2638,0.3487,0.3113,0.177,0.1631,Fercal,Assentamento/Agrovila,B,False
+Gama | Agricultura Empresarial,163,2346,2,0.0123,0.0187,0.0043,0.0373,0.1655,0.4631,0.0619,0.3095,Gama,Agricultura Empresarial,C,False
+Gama | Agricultura Familiar,55,499,5,0.0909,0.0862,0.0301,0.1469,0.3638,0.3109,0.0727,0.2527,Gama,Agricultura Familiar,C,False
+Gama | Características Urbanas,168,2974,3,0.0179,0.0199,0.006,0.0389,0.2783,0.3624,0.0871,0.2722,Gama,Características Urbanas,A,False
+Itapoã | Agricultura Empresarial,25,356,0,0.0,0.0384,0.0024,0.0891,0.3126,0.3453,0.046,0.2961,Itapoã,Agricultura Empresarial,C,False
+Lago Norte | Características Urbanas,26,111,2,0.0769,0.0657,0.0098,0.1324,0.4737,0.2213,0.0581,0.247,Lago Norte,Características Urbanas,C,False
+Núcleo Bandeirante | Características Urbanas,3,44,1,0.3333,0.0868,0.0048,0.2484,0.1592,0.485,0.1238,0.232,Núcleo Bandeirante,Características Urbanas,A,True
+Paranoá | Agricultura Empresarial,49,698,4,0.0816,0.0679,0.0216,0.1237,0.2554,0.3909,0.0525,0.3012,Paranoá,Agricultura Empresarial,B,False
+Paranoá | Agricultura Familiar,144,1042,24,0.1667,0.1602,0.1069,0.2139,0.4043,0.3126,0.0708,0.2123,Paranoá,Agricultura Familiar,B,False
+Paranoá | Assentamento/Agrovila,30,131,0,0.0,0.0299,0.0018,0.0694,0.1112,0.4871,0.2141,0.1876,Paranoá,Assentamento/Agrovila,A,False
+Paranoá | Características Urbanas,67,1619,2,0.0299,0.0323,0.0079,0.0622,0.5007,0.2149,0.0591,0.2253,Paranoá,Características Urbanas,B,False
+Park Way | Agricultura Familiar,80,338,16,0.2,0.181,0.1094,0.2582,0.1713,0.4815,0.1023,0.2448,Park Way,Agricultura Familiar,A,False
+Park Way | Assentamento/Agrovila,36,78,6,0.1667,0.1387,0.0611,0.2452,0.1743,0.3757,0.2021,0.2479,Park Way,Assentamento/Agrovila,C,False
+Planaltina | Agricultura Empresarial,106,999,14,0.1321,0.1238,0.07,0.176,0.3445,0.3339,0.0458,0.2758,Planaltina,Agricultura Empresarial,B,False
+Planaltina | Agricultura Familiar,176,3138,18,0.1023,0.1014,0.0644,0.1434,0.3407,0.3657,0.0771,0.2166,Planaltina,Agricultura Familiar,C,False
+Planaltina | Assentamento/Agrovila,58,121,16,0.2759,0.2537,0.1669,0.3506,0.3632,0.2765,0.175,0.1853,Planaltina,Assentamento/Agrovila,B,False
+Planaltina | Características Urbanas,24,364,3,0.125,0.1084,0.0301,0.2102,0.6438,0.1575,0.0401,0.1586,Planaltina,Características Urbanas,B,False
+Recanto das Emas | Agricultura Empresarial,19,273,1,0.0526,0.0326,0.0015,0.0769,0.1814,0.4637,0.0614,0.2936,Recanto das Emas,Agricultura Empresarial,C,False
+Recanto das Emas | Agricultura Familiar,39,354,0,0.0,0.0289,0.0016,0.0673,0.3453,0.3309,0.0783,0.2455,Recanto das Emas,Agricultura Familiar,B,False
+Riacho Fundo II | Assentamento/Agrovila,49,249,0,0.0,0.0314,0.0017,0.0695,0.2226,0.3875,0.1796,0.2103,Riacho Fundo II,Assentamento/Agrovila,C,False
+Riacho Fundo II | Características Urbanas,54,956,0,0.0,0.0139,0.0004,0.0338,0.3107,0.3298,0.085,0.2745,Riacho Fundo II,Características Urbanas,A,False
+Riacho Fundo | Agricultura Familiar,160,400,1,0.0062,0.0176,0.0033,0.0346,0.1948,0.476,0.0945,0.2348,Riacho Fundo,Agricultura Familiar,A,False
+Riacho Fundo | Características Urbanas,4,58,0,0.0,0.0222,0.0009,0.0586,0.1291,0.4756,0.1083,0.2869,Riacho Fundo,Características Urbanas,A,True
+SCIA | Agricultura Familiar,27,68,7,0.2593,0.2059,0.0993,0.3317,0.2327,0.4237,0.1041,0.2395,SCIA,Agricultura Familiar,B,False
+Samambaia | Agricultura Empresarial,8,97,0,0.0,0.0504,0.0028,0.1258,0.2559,0.3855,0.0543,0.3044,Samambaia,Agricultura Empresarial,C,True
+Samambaia | Agricultura Familiar,5,110,0,0.0,0.053,0.0026,0.1418,0.3566,0.2888,0.0737,0.2809,Samambaia,Agricultura Familiar,B,True
+Samambaia | Características Urbanas,13,216,0,0.0,0.019,0.0006,0.0514,0.4648,0.1976,0.0661,0.2715,Samambaia,Características Urbanas,B,True
+Santa Maria | Agricultura Empresarial,6,86,0,0.0,0.0401,0.0011,0.1138,0.1221,0.5297,0.06,0.2881,Santa Maria,Agricultura Empresarial,A,True
+Sobradinho II | Agricultura Empresarial,24,226,0,0.0,0.0383,0.002,0.0899,0.2638,0.3626,0.0597,0.3138,Sobradinho II,Agricultura Empresarial,C,False
+Sobradinho II | Agricultura Familiar,9,160,0,0.0,0.0862,0.0075,0.1883,0.3681,0.3303,0.065,0.2366,Sobradinho II,Agricultura Familiar,C,True
+Sobradinho II | Características Urbanas,96,1457,3,0.0313,0.0303,0.0067,0.0551,0.2785,0.3504,0.0883,0.2828,Sobradinho II,Características Urbanas,A,False
+Sobradinho | Agricultura Empresarial,30,283,0,0.0,0.0228,0.0014,0.054,0.1555,0.4425,0.0622,0.3398,Sobradinho,Agricultura Empresarial,C,False
+Sobradinho | Características Urbanas,67,1017,2,0.0299,0.0258,0.0047,0.0529,0.4942,0.2009,0.0623,0.2426,Sobradinho,Características Urbanas,B,False
+Sol Nascente/Pôr do Sol | Assentamento/Agrovila,23,135,8,0.3478,0.262,0.1186,0.4142,0.3212,0.2934,0.1744,0.2111,Sol Nascente/Pôr do Sol,Assentamento/Agrovila,B,False
+Sol Nascente/Pôr do Sol | Características Urbanas,31,515,2,0.0645,0.0395,0.0053,0.0897,0.2573,0.3992,0.0983,0.2452,Sol Nascente/Pôr do Sol,Características Urbanas,B,False
+São Sebastião | Agricultura Empresarial,175,2494,27,0.1543,0.1449,0.1008,0.1905,0.4715,0.2274,0.0394,0.2616,São Sebastião,Agricultura Empresarial,B,False
+São Sebastião | Assentamento/Agrovila,184,803,8,0.0435,0.0472,0.0205,0.0768,0.4421,0.2431,0.127,0.1878,São Sebastião,Assentamento/Agrovila,B,False
+São Sebastião | Características Urbanas,229,5533,14,0.0611,0.06,0.0331,0.0886,0.6528,0.1449,0.0394,0.1629,São Sebastião,Características Urbanas,B,False
+Taguatinga | Agricultura Empresarial,5,61,0,0.0,0.077,0.0053,0.1949,0.1632,0.4112,0.0654,0.3602,Taguatinga,Agricultura Empresarial,C,True
+Taguatinga | Características Urbanas,8,133,1,0.125,0.1301,0.0306,0.2495,0.4735,0.2661,0.0603,0.2001,Taguatinga,Características Urbanas,A,True
+Vicente Pires | Características Urbanas,262,3830,3,0.0115,0.0133,0.0037,0.0248,0.4483,0.2249,0.0674,0.2594,Vicente Pires,Características Urbanas,B,False
+Águas Claras | Características Urbanas,4,58,1,0.25,0.1581,0.0255,0.3613,0.3929,0.297,0.0766,0.2335,Águas Claras,Características Urbanas,A,True

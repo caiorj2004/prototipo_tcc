@@ -176,6 +176,10 @@ sidebar = html.Aside(
             dcc.Link(href="/pdad-rural", className="text-emerald-100/80 hover:text-white hover:bg-emerald-900/60 px-3.5 py-2.5 flex items-center gap-3 text-sm font-medium transition-all rounded-xl", children=[
                 html.Span("house", className="material-symbols-outlined text-teal-400 shrink-0"),
                 html.Span("PDAD Rural 2022", className="sidebar-link-text whitespace-nowrap")
+            ]),
+            dcc.Link(href="/incentivos", className="text-emerald-100/80 hover:text-white hover:bg-emerald-900/60 px-3.5 py-2.5 flex items-center gap-3 text-sm font-medium transition-all rounded-xl", children=[
+                html.Span("insights", className="material-symbols-outlined text-teal-400 shrink-0"),
+                html.Span("Incentivos (protótipo)", className="sidebar-link-text whitespace-nowrap")
             ])
         ]),
         
