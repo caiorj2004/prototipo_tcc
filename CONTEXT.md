@@ -14,7 +14,7 @@ A arquitetura do projeto segue uma abordagem "Python-first", evitando ferramenta
 É uma diretriz absoluta do projeto: o sistema deve refletir apenas os dados reais coletados ou fornecidos. Em hipótese alguma o código deve inventar dados, preencher tabelas com valores aleatórios não solicitados ou gerar porcentagens fictícias. A fidelidade ao material fonte é crítica para a validade do TCC.
 
 ## 4. Evolução e Machine Learning (Roadmap)
-O código deve ser modular. Atualmente, o projeto está na fase descritiva (visualização de dados e histórico). No entanto, a arquitetura deve prever a futura integração de pipelines de Machine Learning. O escopo futuro inclui a aplicação de modelos preditivos e estatísticos — com preferência para Regressão Linear, dada sua interpretabilidade para dados socioeconômicos e correlações de variáveis — para prever tendências de preços e produtividade.
+O código deve ser modular. Atualmente, o projeto está na fase descritiva (visualização de dados e histórico), com os resultados da tipologia do TCC. No entanto, a arquitetura deve prever a futura integração de pipelines de Machine Learning. O escopo futuro inclui a aplicação de modelos preditivos e estatísticos — com preferência para Regressão Linear, dada sua interpretabilidade para dados socioeconômicos e correlações de variáveis — para prever tendências de preços e produtividade.
 
 ## 5. Dicionário de Dados e Fontes (Especificações de Extração)
 O backend (ingestão e processamento Pandas) deve extrair dados de quatro fontes distintas para alimentar os placeholders do frontend. 
@@ -42,7 +42,11 @@ O backend (ingestão e processamento Pandas) deve extrair dados de quatro fontes
    * **Aba RENDA (Distribuição de Renda):** Calcular Produção total, renda per-capita e a mediana dos valores dos produtos.
    * *Regra estrita:* Ignorar sumariamente qualquer aba não listada acima.
 
-## 6. Páginas do TCC (adicionadas)
-- `/tipologia` e `/pdad-rural` (`pages/tipologia.py`, `pages/pdad_rural.py`), alimentadas por `data_pipeline_tcc.py` a partir de `dados_tcc/*.csv` (agregados, no Git comum, fora do LFS).
-- Modelo principal: `M2_semEscadas_K3` (nunca chamar de "melhor"; M0/M1 comparação, M2b sensibilidade). A estrutura é fraca (bootstrap ARI 0,535 vs nulo 0,506, p = 0,34): gradiente de urbanização formal, não tipos naturais.
+## 6. Páginas do TCC (versão final)
+- `/tipologia` e `/pdad-rural` (`pages/tipologia.py`, `pages/pdad_rural.py`), alimentadas por `data_pipeline_tcc.py` a partir de `dados_tcc/*.csv` (agregados, no Git comum, fora do LFS). Fonte: `pdad_tipologia_cluster` v1.1.0 (DOI 10.5281/zenodo.24373560; versão 10.5281/zenodo.24950436).
+- Abas de `/tipologia`: Mapa e grupos, Perfil dos grupos, Segmentos, Modelos, Estabilidade, Variação e espaço, Conectividade e pilotos, Apoio à produção (exploratória).
+- Modelo principal: `M2_semEscadas_K3` (nunca chamar de "melhor"; M0/M1 comparação, M2b sensibilidade). A estrutura é fraca: bootstrap ARI 0,54 vs nulo 0,51 (p = 0,34) e nenhum K supera o nulo que preserva a covariância; só K = 2 é estável. É um gradiente de urbanização formal, não tipos naturais.
+- Números de referência: 49 segmentos, 23 RAs, 5.075 domicílios (66.540 expandidos; segmentos cobrem 66.482), grupos A/B/C com 12/20/17 segmentos. Validação externa: só o CadÚnico é robusto.
+- Territórios piloto do grupo Agrotec: Santa Maria, Gama e Paranoá.
 - Rótulo de subpopulação exibido: "Moradia e Lazer" (a base chama "Características Urbanas").
+- Associações, não causalidade. Os testes (`tests/test_smoke.py`) conferem esses números.

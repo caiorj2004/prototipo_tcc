@@ -45,9 +45,9 @@ O dashboard é estruturado em uma aplicação multi-página (`dash.page_containe
    * Concentração bancária e gráfico de dispersão de intensidade de capital com cálculo automático da **Correlação de Pearson ($r$)**.
 
 6. **Tipologia Rural (TCC) (`/tipologia`)**
-   * Resultados do TCC (IESB): clustering de 49 segmentos (RA × subpopulação) da PDAD Rural 2022, modelo principal M2, K = 3.
-   * Mapa das RAs por grupo, perfil dos grupos com IC 95%, validação externa, tabela de segmentos, comparação de modelos e estabilidade.
-   * Aviso de leitura: a estrutura é um gradiente de urbanização formal, não tipos naturais; os grupos são hipóteses.
+   * Resultados da versão final do TCC (IESB; repositório `pdad_tipologia_cluster` v1.1.0, DOI [10.5281/zenodo.24373560](https://doi.org/10.5281/zenodo.24373560)): clustering de 49 segmentos (RA × subpopulação) da PDAD Rural 2022, modelo principal M2, K = 3.
+   * Abas: mapa e grupos, perfil dos grupos com IC 95% e validação externa, segmentos (com situação núcleo/fronteira/não classificável), modelos, estabilidade, **variação e espaço** (variância por nível, I de Moran, join count), **conectividade e territórios piloto** (Santa Maria, Gama e Paranoá) e **apoio à produção** (exploratório).
+   * Aviso de leitura: a estrutura é fraca (nenhum K supera o nulo que preserva a covariância) e é um gradiente de urbanização formal, não tipos naturais; os grupos são hipóteses.
 
 7. **PDAD Rural 2022 (`/pdad-rural`)**
    * Análise exploratória ponderada: amostra e população, pirâmide etária, renda, subpopulações e correlações.
@@ -57,7 +57,7 @@ O dashboard é estruturado em uma aplicação multi-página (`dash.page_containe
 * **Parquet:** `python convert_to_parquet.py` converte as bases de `data/` (CAF, CNPO, MCDR, IBGE, Censo) para Parquet; os pipelines usam o Parquet quando existe e o arquivo original como alternativa (resultados idênticos). Os Parquets ficam no Git LFS.
 * Microdados da PDAD **nunca** entram no repositório (`.gitignore`).
 
-* Páginas do TCC leem tabelas agregadas em `dados_tcc/` (sem microdados; geradas por `app/gerar_tabelas_dash.py` no repositório `pdad_tipologia_cluster`). Pasta alterável por `DADOS_TCC_DIR`.
+* Páginas do TCC leem tabelas agregadas em `dados_tcc/` (sem microdados; geradas a partir de `resultados/M2_semEscadas_K3` do repositório `pdad_tipologia_cluster`, v1.1.0; as tabelas da versão final por `tools/gerar_tabelas_tcc_final.py`). Pasta alterável por `DADOS_TCC_DIR`.
 * Local: `pip install -r requirements.txt && python app.py` (porta `PORT`, padrão 7860; `DASH_DEBUG=1` ativa o modo debug).
 * Produção: `gunicorn app:server` (ver `Dockerfile`).
 
@@ -75,10 +75,14 @@ O dashboard é estruturado em uma aplicação multi-página (`dash.page_containe
 
 ```text
 ├── app.py                     # Arquivo principal (Roteamento, Layout base e Modal de Ajuda)
+├── components.py              # Componentes compartilhados
 ├── Dockerfile                 # Configuração do container para deploy
 ├── requirements.txt           # Dependências do projeto (Dash, Pandas, Plotly, Openpyxl, Odfpy)
-├── pages/                     # Módulos visuais de cada aba (Censo, IBGE, CNPO, CAF, MCDR)
-└── data_pipeline_*.py         # Scripts de ingestão, limpeza e tratamento de dados por fonte
+├── pages/                     # Módulos visuais de cada aba (Censo, IBGE, CNPO, CAF, MCDR, Tipologia, PDAD Rural)
+├── data_pipeline_*.py         # Scripts de ingestão, limpeza e tratamento de dados por fonte
+├── dados_tcc/                 # Tabelas agregadas do TCC (CSV, sem microdados)
+├── tools/                     # Utilitários (inspeção de ODS, geração das tabelas do TCC)
+└── tests/                     # Testes de fumaça e conferência dos números do TCC
 ```
 
 ## Dados fora do Git (S3) e teste
