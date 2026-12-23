@@ -122,4 +122,4 @@ def troca(v):
             cartao("Infraestrutura e conectividade", grafico(fig_indicadores(['agua_rede', 'solucao_sanitaria_estruturada', 'rua_pavimentada', 'internet_banda_larga_fixa', 'possui_computador']), 420))]),
             cartao("Trabalho, proteção social e acesso digital", grafico(fig_indicadores(['trabalhou_30d', 'tem_ctps', 'contribui_previdencia', 'recebe_beneficios_sociais', 'internet_uso_3m']), 420))]
     return [cartao("Correlação de Spearman entre segmentos", grafico(fig_heatmap(), 560),
-                   nota="Calculada sobre os segmentos (RA × subpopulação), não sobre domicílios. Base exploratória para a escolha das dimensões do PCA no TCC.")]
+                   nota="Calculada sobre os segmentos (RA × subpopulação), não sobre domicílios. Análise exploratória das variáveis de perfil na escala dos 49 segmentos.")]

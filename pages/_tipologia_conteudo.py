@@ -83,7 +83,8 @@ def perfil_secao():
                nota="Barras de erro: intervalo de confiança de 95%, por bootstrap dos domicílios."),
         cartao("Renda, escolaridade e vulnerabilidade", tabela(escala), nota="Estimativas ponderadas por grupo. O IVS-DF não entra na formação dos grupos."),
         cartao("Validação externa: variáveis que NÃO entraram na formação dos grupos", grafico(fig_perfil(VAR_VALID, 'valid'), 460),
-               nota="Insegurança alimentar (EBIA), inscrição no CadÚnico, benefícios sociais e posse do imóvel são usados só para conferir os grupos depois de formados."),
+               nota="Insegurança alimentar (EBIA), inscrição no CadÚnico, benefícios sociais e posse do imóvel são usados só para conferir os grupos depois de formados. "
+                    "Entre elas, só a inscrição no CadÚnico resiste à incerteza da partição e ao controle por RA; as demais diferenças devem ser lidas como indicativas."),
     ]
 
 # ---------------- segmentos
@@ -140,7 +141,7 @@ def secao_estabilidade():
             kpi(f"p = {b.p:.2f}".replace('.', ','), "Teste contra o nulo"),
         ]),
         aviso("O ARI observado fica próximo do nulo: a estrutura é fraca. Os grupos descrevem um gradiente de urbanização formal recortado em categorias descritivas, "
-              "não tipos naturais. Devem ser lidos como hipóteses para investigar.", "Leitura"),
+              "não tipos naturais. Nenhum K supera o nulo que preserva a covariância dos componentes, e K = 2 é o mais estável. Devem ser lidos como hipóteses para investigar.", "Leitura"),
         cartao("Escolha de K: silhueta e estabilidade", grafico(fig, 320)),
     ]
 
@@ -241,8 +242,9 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background", children=[
         kpi("5.075", "domicílios na PDAD Rural 2022 (66.540 expandidos)"),
         kpi(f"{int(tot.amostra):,}".replace(',', '.'), f"domicílios nos 49 segmentos ({int(tot.dom):,} expandidos)".replace(',', '.')),
     ]),
-    aviso("os grupos são um gradiente de urbanização formal agrupado em três categorias descritivas, e a estabilidade amostral é baixa (ver aba Estabilidade). "
-          "Servem como hipótese de trabalho, não como diagnóstico definitivo. Os segmentos com menos de 5 domicílios na amostra foram excluídos do modelo (por isso 5.067 dos 5.075 domicílios).", "Atenção"),
+    aviso("os grupos são um gradiente de urbanização formal agrupado em três categorias descritivas, e a estrutura é fraca: nenhum número de grupos (K) supera o nulo que preserva a covariância, "
+          "e só K = 2 é estável (ver aba Estabilidade). Servem como hipótese de trabalho, não como diagnóstico definitivo. Os segmentos com menos de 5 domicílios na amostra foram excluídos do modelo "
+          "(por isso 5.067 dos 5.075 domicílios), e os com menos de 10 são mostrados como não classificáveis.", "Atenção"),
     dcc.Tabs(id='tabs-tip', value='mapa', className="mt-6", children=[
         dcc.Tab(label='Mapa e grupos', value='mapa'), dcc.Tab(label='Perfil dos grupos', value='perfil'), dcc.Tab(label='Segmentos', value='seg'),
         dcc.Tab(label='Modelos', value='modelos'), dcc.Tab(label='Estabilidade', value='estab'),
@@ -270,7 +272,9 @@ def _seg_conteudo():
         dcc.Dropdown(id='f-grupo', options=[{'label': NOME[g], 'value': g} for g in G.index], multi=True, placeholder='Grupo', className="w-72"),
         dcc.Dropdown(id='f-ra', options=lista_ras(), multi=True, placeholder='Região Administrativa', className="w-72")]),
         cartao("Saneamento × renda, por segmento", html.Div(id='graf-seg'), nota="Tamanho do ponto proporcional ao número de domicílios expandidos."),
-        cartao("Tabela de segmentos", html.Div(id='tab-seg'))]
+        cartao("Tabela de segmentos", html.Div(id='tab-seg'),
+               nota="Situação: E = estável (fica junto do próprio grupo em 60% ou mais das réplicas do bootstrap); F = fronteira (menos de 60%); NC = não classificável (menos de 10 domicílios na amostra). "
+                    "Coligação: proporção das réplicas em que o segmento permanece junto do seu grupo.")]
 
 @callback(Output('conteudo-tip', 'children'), Input('tabs-tip', 'value'))
 def troca_aba(v):
