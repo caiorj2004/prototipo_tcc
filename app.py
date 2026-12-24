@@ -168,14 +168,14 @@ sidebar = html.Aside(
                 html.Span("account_balance", className="material-symbols-outlined text-emerald-400 shrink-0"),
                 html.Span("Crédito Rural (MCDR)", className="sidebar-link-text whitespace-nowrap")
             ]),
+            dcc.Link(href="/pdad-rural", className="text-emerald-100/80 hover:text-white hover:bg-emerald-900/60 px-3.5 py-2.5 flex items-center gap-3 text-sm font-medium transition-all rounded-xl", children=[
+                html.Span("house", className="material-symbols-outlined text-emerald-400 shrink-0"),
+                html.Span("PDAD Rural 2022", className="sidebar-link-text whitespace-nowrap")
+            ]),
             html.Div(className="my-2 border-t border-emerald-900/60"),
             dcc.Link(href="/tipologia", className="text-emerald-100/80 hover:text-white hover:bg-emerald-900/60 px-3.5 py-2.5 flex items-center gap-3 text-sm font-medium transition-all rounded-xl", children=[
                 html.Span("grid_view", className="material-symbols-outlined text-teal-400 shrink-0"),
                 html.Span("Tipologia Rural (TCC)", className="sidebar-link-text whitespace-nowrap")
-            ]),
-            dcc.Link(href="/pdad-rural", className="text-emerald-100/80 hover:text-white hover:bg-emerald-900/60 px-3.5 py-2.5 flex items-center gap-3 text-sm font-medium transition-all rounded-xl", children=[
-                html.Span("house", className="material-symbols-outlined text-teal-400 shrink-0"),
-                html.Span("PDAD Rural 2022", className="sidebar-link-text whitespace-nowrap")
             ]),
             dcc.Link(href="/incentivos", className="text-emerald-100/80 hover:text-white hover:bg-emerald-900/60 px-3.5 py-2.5 flex items-center gap-3 text-sm font-medium transition-all rounded-xl", children=[
                 html.Span("insights", className="material-symbols-outlined text-teal-400 shrink-0"),
