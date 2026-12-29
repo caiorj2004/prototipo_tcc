@@ -1,0 +1,143 @@
+{
+  "caf": {
+    "arquivos_na_fonte": 22,
+    "layout_antigo_ignorado": [
+      "20250703RelatrioMensal.xlsx",
+      "20250603RelatrioMensal3.xlsx",
+      "20250508RelatrioMensal1.xlsx",
+      "20250409RelatrioMensal.xlsx",
+      "copy_of_20250306RelatrioMensal.xlsx",
+      "20250203RelatrioMensal.xlsx"
+    ],
+    "novos": [
+      {
+        "arquivo": "20261104Relatorio_Mensal.xlsx",
+        "extracao": "2026-11-04",
+        "referencia": "2026-10"
+      },
+      {
+        "arquivo": "setembro2026.xlsx",
+        "extracao": "2026-10-01",
+        "referencia": "2026-09"
+      },
+      {
+        "arquivo": "AGOSTO2026.xlsx",
+        "extracao": "2026-09-08",
+        "referencia": "2026-08"
+      },
+      {
+        "arquivo": "JULHO2026.xlsx",
+        "extracao": "2026-08-03",
+        "referencia": "2026-07"
+      },
+      {
+        "arquivo": "JUNHO2026.xlsx",
+        "extracao": "2026-07-03",
+        "referencia": "2026-06"
+      },
+      {
+        "arquivo": "20260601RelatrioMensal1.xlsx",
+        "extracao": "2026-06-01",
+        "referencia": "2026-05"
+      },
+      {
+        "arquivo": "20260504RelatrioMensal.xlsx",
+        "extracao": "2026-05-04",
+        "referencia": "2026-04"
+      },
+      {
+        "arquivo": "20260401RelatrioMensal.xlsx",
+        "extracao": "2026-04-01",
+        "referencia": "2026-03"
+      },
+      {
+        "arquivo": "20260302RelatrioMensal.xlsx",
+        "extracao": "2026-03-02",
+        "referencia": "2026-02"
+      },
+      {
+        "arquivo": "20260202RelatrioMensal1.xlsx",
+        "extracao": "2026-02-02",
+        "referencia": "2026-01"
+      },
+      {
+        "arquivo": "copy3_of_20260106RelatrioMensal.xlsx",
+        "extracao": "2026-01-06",
+        "referencia": "2025-12"
+      },
+      {
+        "arquivo": "20251205RelatrioMensal.xlsx",
+        "extracao": "2025-12-05",
+        "referencia": "2025-11"
+      },
+      {
+        "arquivo": "20251106RelatrioMensal1.xlsx",
+        "extracao": "2025-11-06",
+        "referencia": "2025-10"
+      },
+      {
+        "arquivo": "20251006RelatrioMensal1.xlsx",
+        "extracao": "2025-10-06",
+        "referencia": "2025-09"
+      },
+      {
+        "arquivo": "20250903RelatrioMensal.xlsx",
+        "extracao": "2025-09-03",
+        "referencia": "2025-08"
+      },
+      {
+        "arquivo": "20250801RelatrioMensal.xlsx",
+        "extracao": "2025-08-01",
+        "referencia": "2025-07"
+      }
+    ],
+    "ultima_referencia": "2026-10",
+    "verificado_em": "2026-12-29T20:10:54+00:00"
+  },
+  "cnpo": {
+    "arquivo_mais_recente_na_fonte": "cnpo-mapa-23-12-2026.xlsx",
+    "incorporados": [
+      "cnpo-mapa-23-12-2026.xlsx",
+      "histórico 01/2026",
+      "histórico 02/2026",
+      "histórico 03/2026",
+      "histórico 04/2026",
+      "histórico 05/2026",
+      "histórico 06/2026",
+      "histórico 07/2026",
+      "histórico 08/2026",
+      "histórico 09/2026",
+      "histórico 10/2026",
+      "histórico 11/2026"
+    ],
+    "linhas": 34683,
+    "meses_faltantes": [],
+    "meses_no_historico": 120,
+    "ultima_referencia": "2026-12",
+    "verificado_em": "2026-12-29T20:09:02+00:00"
+  },
+  "ibge": {
+    "pam_ano": 2025,
+    "ppm_ano": 2025,
+    "ultima_referencia": "2025",
+    "verificado_em": "2026-12-29T20:10:57+00:00"
+  },
+  "mcdr": {
+    "ano_parcial": 2026,
+    "anos": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "linhas": 204,
+    "ultima_referencia": "2026-11",
+    "verificado_em": "2026-12-29T20:10:56+00:00"
+  }
+}

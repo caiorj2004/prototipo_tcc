@@ -24,7 +24,7 @@ O backend (ingestão e processamento Pandas) deve extrair dados de quatro fontes
    * Distribuição do valor de produção por cor/raça (Total/Média).
    * Quantidade produzida por cor/raça.
 
-2. **IBGE 2024:**
+2. **IBGE PAM/PPM (2017 em diante):**
    * Ranking Top 10 Agricultura.
    * Ranking Top 10 Pecuária.
 

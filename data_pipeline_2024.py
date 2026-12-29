@@ -15,21 +15,51 @@ ROTULO_PPM = {'32796': 'Galináceos', '32794': 'Suínos (Porcos)', '2670': 'Bovi
               '2681': 'Caprinos (Bodes e Cabras)', '2675': 'Bubalinos (Búfalos)'}
 
 
+# A PAM 2025 mudou a lista de produtos: 14 entraram (códigos abaixo) e alguns saíram. Para eles não existe
+# valor do outro lado de 2025, então variação e total "cheio" entre 2024 e 2025 não são comparáveis.
+ANO_NOVA_LISTA_PAM = 2025
+NOVOS_PAM = {str(c) for c in range(83388, 83402)}
+RETIRADOS_PAM = {'40110'}  # Ervilha (em grão), o retirado que tinha valor no DF
+
+
 def _ler_sidra(data_dir):
-    """Lê os Parquet longos gerados por coleta/ibge.py; devolve (agri, pec, ano_agri, ano_pec) ou None."""
+    """Lê os Parquet longos gerados por coleta/ibge.py; devolve (agricultura, pecuaria) com todos os anos, ou None."""
     pa = os.path.join(data_dir, 'ibge_pam_valor_producao_DF.parquet')
     pp = os.path.join(data_dir, 'ibge_ppm_rebanhos_DF.parquet')
     if not (os.path.exists(pa) and os.path.exists(pp)):
         return None
     a, p = pd.read_parquet(pa), pd.read_parquet(pp)
-    ano_a, ano_p = int(a['Ano'].max()), int(p['Ano'].max())
-    a = a[(a['Ano'] == ano_a) & (~a['Produto'].isin(IGNORAR_PAM))].copy()
+    a = a[~a['Produto'].isin(IGNORAR_PAM)].copy()
     a['Produto'] = a['Produto'].replace(ROTULO_PAM)
-    a = a.groupby('Produto', as_index=False)['Valor'].sum().sort_values('Valor', ascending=False).reset_index(drop=True)
-    p = p[(p['Ano'] == ano_p) & (p['Codigo'].isin(ROTULO_PPM))].copy()
+    p = p[p['Codigo'].isin(ROTULO_PPM)].copy()
     p['Produto'] = p['Codigo'].map(ROTULO_PPM)
-    p = p[['Produto', 'Valor', 'Unidade']].sort_values('Valor', ascending=False).reset_index(drop=True)
-    return a, p, ano_a, ano_p
+    ordem = dict(by=['Ano', 'Valor'], ascending=[True, False], ignore_index=True)
+    cols = ['Ano', 'Codigo', 'Produto', 'Valor', 'Unidade']
+    return a[cols].sort_values(**ordem), p[cols].sort_values(**ordem)
+
+
+@lru_cache(maxsize=1)
+def load_serie_ibge():
+    """{'agricultura', 'pecuaria'}: tabelas longas (Ano, Codigo, Produto, Valor, Unidade), 2017 em diante.
+    Sem os arquivos da coleta automática, usa as planilhas de 2024 (um ano só)."""
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    sidra = _ler_sidra(os.path.join(base_dir, 'data'))
+    if sidra is not None:
+        return {'agricultura': sidra[0], 'pecuaria': sidra[1]}
+    d = load_data_2024()
+    return {k: d[k].assign(Ano=2024, Codigo='') for k in ('agricultura', 'pecuaria')}
+
+
+def comparavel_pam(codigo, ano_a, ano_b):
+    """False se o produto entrou ou saiu da PAM entre os dois anos."""
+    cruza = min(ano_a, ano_b) < ANO_NOVA_LISTA_PAM <= max(ano_a, ano_b)
+    return not (cruza and (codigo in NOVOS_PAM or codigo in RETIRADOS_PAM))
+
+
+def total_comparavel_pam(df, ano_a, ano_b):
+    """Totais da agricultura nos dois anos contando só os produtos pesquisados em ambos."""
+    d = df[[comparavel_pam(c, ano_a, ano_b) for c in df['Codigo']]]
+    return d.loc[d['Ano'] == ano_a, 'Valor'].sum(), d.loc[d['Ano'] == ano_b, 'Valor'].sum()
 
 def clean_valor_pecuaria(x):
     if pd.isna(x):
@@ -54,11 +84,6 @@ def load_data_2024():
     file_pec_pq = os.path.join(data_dir, 'Pecuaria_Rebanhos_2024.parquet')
     file_pec_xl = os.path.join(data_dir, 'Pecuária - Rebanhos (2024).xlsx')
     
-    sidra = _ler_sidra(data_dir)
-    if sidra is not None:
-        a, p, ano_a, ano_p = sidra
-        return {'agricultura': a, 'pecuaria': p, 'ano_agricultura': ano_a, 'ano_pecuaria': ano_p}
-
     try:
         if os.path.exists(file_agri_pq):
             df_agri = pd.read_parquet(file_agri_pq)
@@ -83,14 +108,10 @@ def load_data_2024():
         
     return {
         'agricultura': df_agri,
-        'pecuaria': df_pec,
-        'ano_agricultura': 2024,
-        'ano_pecuaria': 2024
+        'pecuaria': df_pec
     }
 
 if __name__ == "__main__":
-    dados = load_data_2024()
-    print("Agricultura:")
-    print(dados['agricultura'].head())
-    print("\nPecuária:")
-    print(dados['pecuaria'].head())
+    for nome, df in load_serie_ibge().items():
+        print(nome, sorted(df['Ano'].unique()))
+        print(df[df['Ano'] == df['Ano'].max()].head())
