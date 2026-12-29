@@ -13,7 +13,7 @@ PADROES = ["*.parquet", "_manifesto.json"]
 
 def _api():
     from huggingface_hub import HfApi
-    return HfApi(token=os.environ.get("HF_TOKEN"))
+    return HfApi(token=(os.environ.get("HF_TOKEN") or None))
 
 
 def baixar(destino, repo, semente=None):
@@ -24,7 +24,7 @@ def baixar(destino, repo, semente=None):
     from huggingface_hub.errors import RepositoryNotFoundError
     try:
         snapshot_download(repo, repo_type="dataset", local_dir=destino, allow_patterns=PADROES,
-                          token=os.environ.get("HF_TOKEN"))
+                          token=(os.environ.get("HF_TOKEN") or None))
     except RepositoryNotFoundError:
         # só o dataset inexistente leva à semente. Falha de rede tem de interromper: seguir com a semente
         # publicaria por cima do dataset uma base mais antiga.
@@ -48,6 +48,8 @@ def publicar(pasta, repo, space=None, mensagem="Atualização automática dos da
     if simular:
         print(f"[hub] simulação: enviaria {sorted(os.listdir(pasta))} para {repo}")
         return False
+    if not os.environ.get("HF_TOKEN"):
+        raise SystemExit("[hub] HF_TOKEN ausente: cadastre o secret em Settings > Secrets and variables > Actions")
     api = _api()
     if criar:
         api.create_repo(repo, repo_type="dataset", exist_ok=True)

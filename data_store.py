@@ -17,7 +17,7 @@ def sincronizar(destino=None, repo=None):
     try:
         from huggingface_hub import snapshot_download
         snapshot_download(repo, repo_type="dataset", local_dir=destino,
-                          allow_patterns=["*.parquet", "_manifesto.json"], token=os.environ.get("HF_TOKEN"),
+                          allow_patterns=["*.parquet", "_manifesto.json"], token=(os.environ.get("HF_TOKEN") or None),
                           etag_timeout=15)
         print(f"[data_store] dados sincronizados de {repo}")
         return True
