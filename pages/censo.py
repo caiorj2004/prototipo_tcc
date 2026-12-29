@@ -244,20 +244,20 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
                     html.Tbody(id='tabela-valor-producao', className="divide-y divide-outline-variant", children=[])
                 ])
             ]),
-            render_chart_footer(source="IBGE / Censo Agro 2017", ref_date="2017", note="Valores monetários de produção em Reais.", download_id="btn-download-censo-valor")
+            render_chart_footer(source="IBGE / Censo Agro 2017", ref_date="2017", note="Valores em reais. Omitido: o IBGE não divulga para não identificar o informante.", download_id="btn-download-censo-valor")
         ]),
         
         html.Div(className="w-full bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden shadow-sm p-card-padding", children=[
             html.Div(className="border-b border-surface-variant pb-4 flex justify-between items-center mb-4", children=[
                 html.Div([
-                    html.H2("Quantidade Produzida (Kg)", className="text-lg font-bold text-primary"),
-                    html.P("Volume de produção física estimada por grupo.", className="text-xs text-on-surface-variant mt-0.5")
+                    html.H2("Quantidade Produzida: média por estabelecimento (kg)", className="text-lg font-bold text-primary"),
+                    html.P("Média de cada grupo entre os estabelecimentos que produzem; não é o total produzido.", className="text-xs text-on-surface-variant mt-0.5")
                 ])
             ]),
             html.Div(className="flex-1 min-h-[300px] flex flex-col justify-end relative bg-surface-container-low/30 rounded-lg p-2 mb-4", children=[
                 dcc.Graph(id='censo-quantidade-raca', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="IBGE / Censo Agro 2017", ref_date="2017", note="Volume físico em quilogramas.", download_id="btn-download-censo-qtd-kg")
+            render_chart_footer(source="IBGE / Censo Agro 2017", ref_date="2017", note="Média por estabelecimento. Omitido: o IBGE não divulga para não identificar o informante.", download_id="btn-download-censo-qtd-kg")
         ])
     ]),
     
@@ -325,7 +325,7 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
                 html.Div(className="flex-1 min-h-[250px] mb-2", children=[
                     dcc.Graph(figure=fig_fin_gov, style={'height': '100%', 'width': '100%'})
                 ]),
-                render_chart_footer(source="IBGE", ref_date="2017", note="Acesso a crédito público.", download_id="btn-download-censo-fin-governo")
+                render_chart_footer(source="IBGE", ref_date="2017", note="Entre os 663 que obtiveram financiamento.", download_id="btn-download-censo-fin-governo")
             ]),
             html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm flex flex-col", children=[
                 html.H3("Finalidade do Financiamento", className="font-bold text-slate-900 dark:text-white mb-2 text-center text-sm"),
@@ -413,7 +413,7 @@ def update_produtos(ramo):
     produtos = set()
     for k, v in dados_censo.items():
         if v['ramo'] == ramo:
-            produtos.update(v['df']['Produto'].dropna().tolist())
+            produtos.update(p for p in v['df']['Produto'].dropna() if p != 'Não aplicável')  # = quem não produz nada do ramo
             
     lista_produtos = sorted(list(produtos))
     valor_padrao = lista_produtos[0] if lista_produtos else None
@@ -485,8 +485,12 @@ def update_censo_dashboard(ramo, produto):
     for raca in cols_raca:
         vs = row_vs.get(raca, 0) if row_vs is not None else 0
         vm = row_vm.get(raca, 0) if row_vm is not None else 0
-        
-        if vs > 0 or vm > 0:
+
+        if pd.isna(vs) or pd.isna(vm):
+            linhas_tabela.append(html.Tr(children=[
+                html.Td(raca, className="p-3 font-medium text-primary"),
+                html.Td("omitido pelo IBGE", colSpan=2, className="p-3 text-right text-on-surface-variant italic")]))
+        elif vs > 0 or vm > 0:
             linhas_tabela.append(
                 html.Tr(className="hover:bg-surface-container-low/50 transition-colors", children=[
                     html.Td(raca, className="p-3 font-medium text-primary"),
@@ -497,7 +501,7 @@ def update_censo_dashboard(ramo, produto):
             
     if not linhas_tabela:
         linhas_tabela.append(
-            html.Tr(children=[html.Td("Sem dados", colSpan=3, className="p-4 text-center text-outline")])
+            html.Tr(children=[html.Td("O IBGE não publica valor por cor ou raça para este ramo." if row_vs is None else "Sem produção registrada.", colSpan=3, className="p-4 text-center text-outline")])
         )
 
     fig_barras = go.Figure()
@@ -509,13 +513,23 @@ def update_censo_dashboard(ramo, produto):
             y=valores_kg,
             marker_color=[cores_raca.get(c, '#000') for c in cols_raca],
             text=[f"{v:,.0f}".replace(",", ".") if v > 0 else "" for v in valores_kg],
-            textposition='auto'
+            textposition='outside', cliponaxis=False,
+            hovertemplate='%{x}: %{text} kg por estabelecimento<extra></extra>'
         ))
+        for c, v in zip(cols_raca, valores_kg):
+            if pd.isna(v):
+                fig_barras.add_annotation(x=c, y=0, yanchor='bottom', text='omitido<br>pelo IBGE', showarrow=False, font=dict(size=11, color='#64748b'))
+    else:
+        fig_barras.add_annotation(x=0.5, y=0.5, xref='paper', yref='paper', showarrow=False, font=dict(size=13, color='#64748b'),
+                                  text='Sem dado de quantidade por cor ou raça para este ramo')
+        fig_barras.update_xaxes(visible=False)
+        fig_barras.update_yaxes(visible=False)
         
     fig_barras.update_layout(
-        margin=dict(t=10, b=10, l=10, r=10),
+        margin=dict(t=30, b=10, l=10, r=10),
+        separators=',.',
         xaxis_title="Cor ou Raça",
-        yaxis_title="Kg",
+        yaxis=dict(title="Kg por estabelecimento", tickformat=',.0f', automargin=True, rangemode='tozero'),
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
         showlegend=False
