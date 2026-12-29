@@ -159,3 +159,32 @@ def test_tailwind_carrega_antes_da_configuracao_do_tema():
     html = m.server.test_client().get('/').get_data(as_text=True)
     assert html.count('cdn.tailwindcss.com') == 1
     assert html.index('cdn.tailwindcss.com') < html.index('tailwind.config =')
+
+
+def test_censo_matas_sem_categoria_repetida():
+    from data_pipeline_censo import load_censo_data
+    d = next(v for v in _tabelas(load_censo_data()) if 'Tipos de matas ou florestas' in v.columns)
+    valores = dict(zip(d.iloc[:, 0], d.iloc[:, 1]))
+    assert len(valores) == 3 and valores['Matas e/ou florestas naturais'] == 5961
+
+
+def _tabelas(o):
+    import pandas as pd
+    if isinstance(o, pd.DataFrame):
+        yield o
+    elif isinstance(o, dict):
+        for v in o.values():
+            yield from _tabelas(v)
+    elif isinstance(o, (list, tuple)):
+        for v in o:
+            yield from _tabelas(v)
+
+
+def test_censo_mao_de_obra_familiar_por_sexo():
+    """SIDRA 6884, DF 2017: 8.242 homens e 3.540 mulheres com parentesco com o produtor."""
+    import app  # noqa: F401
+    from pages import censo
+    total = censo.df_mo_com.set_index('Idade').loc['Total']
+    assert total[[c for c in total.index if 'masculino' in c][0]] == 8242
+    assert total[[c for c in total.index if 'feminino' in c][0]] == 3540
+    assert {t.name: max(t.y) for t in censo.fig_mo_com.data} == {'Homens': 8242, 'Mulheres': 3540}

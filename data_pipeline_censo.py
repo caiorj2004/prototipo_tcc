@@ -63,6 +63,9 @@ def load_censo_data(data_dir='data/'):
                 tipo = 'Terra - Geral'
             elif 'Utilização das terras de matas' in basename or 'Utilizacao das terras de matas' in basename:
                 tipo = 'Terra - Matas'
+                # Na planilha, a 2ª categoria repete o rótulo da 1ª. Na tabela 6881 do SIDRA, os 5.961 ha são de
+                # "Matas ou florestas - matas e/ou florestas naturais" (fora de preservação permanente e reserva legal).
+                df.loc[df.iloc[:, 0].duplicated(), df.columns[0]] = 'Matas e/ou florestas naturais'
             elif 'Utilização das terras de pastagem' in basename or 'Utilizacao das terras de pastagem' in basename:
                 tipo = 'Terra - Pastagem'
             elif 'Utilização das terras de lavoura' in basename or 'Utilizacao das terras de lavoura' in basename:
@@ -93,6 +96,11 @@ def load_censo_data(data_dir='data/'):
                 tipo = 'Mão de Obra - Sem Parentesco'
             elif 'com parentesco' in basename:
                 tipo = 'Mão de Obra - Parentesco'
+                # Os cabeçalhos da planilha estão invertidos: na tabela 6884 do SIDRA (DF, 2017) são 8.242 homens e
+                # 3.540 mulheres. A condição evita destrocar caso o arquivo venha a ser corrigido.
+                fem, masc = df.columns[1], df.columns[2]
+                if 'feminino' in fem and df[fem].max() == 8242:
+                    df = df.rename(columns={fem: masc, masc: fem})[[df.columns[0], fem, masc]]
                 
             if 'Horticultura' in basename:
                 ramo = 'Horticultura'
