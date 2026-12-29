@@ -10,8 +10,9 @@ def load_mcdr_data(data_dir='data/'):
     """
     # Procura pela base em múltiplos formatos (dando preferência a parquet)
     filepath = None
-    for ext in ['.parquet', '.csv', '.xlsx', '.ods']:
-        path_test = os.path.join(data_dir, f'Matriz_Credito_Rural_DF_2017_2025{ext}')
+    # Matriz_Credito_Rural_DF.parquet é gerado pela coleta automática (BCB); os demais são a versão manual
+    for nome, ext in [('Matriz_Credito_Rural_DF', '.parquet')] + [('Matriz_Credito_Rural_DF_2017_2025', e) for e in ['.parquet', '.csv', '.xlsx', '.ods']]:
+        path_test = os.path.join(data_dir, f'{nome}{ext}')
         if os.path.exists(path_test):
             filepath = path_test
             break

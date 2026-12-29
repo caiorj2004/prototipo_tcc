@@ -1,0 +1,43 @@
+name: Atualizar dados
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # toda segunda-feira, 06:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  DATASET: ${{ vars.AGROTEC_DATASET || 'caiorj2004/agrotec-dados' }}
+  SPACE: caiorj2004/prototipo_tcc
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Baixar base atual (semeia com data/ na primeira vez)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m coleta.hub baixar staging --repo "$DATASET" --semente data
+      - name: Coletar fontes
+        id: coleta
+        continue-on-error: true
+        run: python -m coleta.atualizar --destino staging
+      - name: Publicar e reiniciar o Space se mudou
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m coleta.hub publicar staging --repo "$DATASET" --space "$SPACE"
+      - name: Falhar se alguma fonte falhou
+        if: steps.coleta.outcome == 'failure'
+        run: exit 1
