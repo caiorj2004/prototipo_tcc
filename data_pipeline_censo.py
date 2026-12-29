@@ -35,7 +35,7 @@ def load_censo_data(data_dir='data/'):
             cols_raca = ['Branca', 'Preta', 'Amarela', 'Parda', 'Indígena', 'Não se aplica']
             for col in cols_raca:
                 if col in df.columns:
-                    df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0)
+                    df[col] = pd.to_numeric(df[col], errors='coerce')  # vazio = 'X' do IBGE (omitido), não é zero
             
             # Preencher NaN em Produto
             if 'Produto' in df.columns:
@@ -51,8 +51,10 @@ def load_censo_data(data_dir='data/'):
             # 1. Dados antigos com granularidade (Ramo/Produto/Raça)
             if 'Quantidade de estabelecimentos' in basename:
                 tipo = 'Qtd Estabelecimentos'
-            elif 'Média da quantidade' in basename or 'Total da quantidade' in basename:
+            elif 'Média da quantidade' in basename:
                 tipo = 'Qtd Kg'
+            elif 'Total da quantidade' in basename:  # antes caía na mesma chave da média e uma apagava a outra
+                tipo = 'Qtd Kg Total'
             elif 'Valor de produção (soma)' in basename:
                 tipo = 'Valor Soma'
             elif 'Valor de produção (média)' in basename:
@@ -80,6 +82,9 @@ def load_censo_data(data_dir='data/'):
             # Novos Dados - Financiamento
             elif 'obveram financiamento do governo' in basename or 'obtiveram financiamento do governo' in basename:
                 tipo = 'Financiamento - Governo'
+                # A planilha soma os programas (292), mas um estabelecimento pode ter mais de um. Na tabela 6895 do
+                # SIDRA são 281 com recursos de programas e 382 sem, total de 663.
+                df.loc[(df.iloc[:, 0] == 'Sim') & (df.iloc[:, 1] == 292), df.columns[1]] = 281
             elif 'obveram financiamento' in basename or 'obtiveram financiamento' in basename:
                 tipo = 'Financiamento - Obtencao'
             elif 'Finalidade do financiamento' in basename:

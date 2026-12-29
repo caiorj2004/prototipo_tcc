@@ -188,3 +188,23 @@ def test_censo_mao_de_obra_familiar_por_sexo():
     assert total[[c for c in total.index if 'masculino' in c][0]] == 8242
     assert total[[c for c in total.index if 'feminino' in c][0]] == 3540
     assert {t.name: max(t.y) for t in censo.fig_mo_com.data} == {'Homens': 8242, 'Mulheres': 3540}
+
+
+def test_censo_valor_omitido_nao_vira_zero():
+    """'X' do IBGE (sigilo) aparece como omitido, e não como produção zero."""
+    import app  # noqa: F401
+    from pages import censo
+    *_, tabela, fig = censo.update_censo_dashboard('Horticultura', 'Abobrinha')
+    assert 'omitido pelo IBGE' in str(tabela)
+    assert any('omitido' in a.text for a in fig.layout.annotations)
+    assert fig.data[0].y[2] == 31272.76  # média (tabela 01927), não o total
+
+
+def test_censo_opcoes_e_financiamento():
+    import app  # noqa: F401
+    from pages import censo
+    for ramo in censo.ramos:
+        opcoes, padrao = censo.update_produtos(ramo)
+        assert 'Não aplicável' not in [o['value'] for o in opcoes]
+        censo.update_censo_dashboard(ramo, padrao)
+    assert censo.df_fin_gov.iloc[:, 1].sum() == censo.df_fin_obt.set_index(censo.df_fin_obt.columns[0]).loc['Sim'].iloc[0] == 663
