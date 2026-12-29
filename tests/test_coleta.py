@@ -67,3 +67,16 @@ def test_hub_falha_de_rede_nao_usa_semente(tmp_path, monkeypatch):
     monkeypatch.setattr(huggingface_hub, "snapshot_download", cai)
     with pytest.raises(ConnectionError):
         hub.baixar(str(tmp_path / "x"), "a/b", semente="data")
+
+
+def test_sincroniza_so_no_space_ou_se_pedido(tmp_path, monkeypatch):
+    import huggingface_hub
+    import data_store
+    chamadas = []
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", lambda repo, **k: chamadas.append(repo))
+    monkeypatch.delenv("SPACE_ID", raising=False)
+    monkeypatch.delenv("AGROTEC_DATASET", raising=False)
+    assert data_store.sincronizar(str(tmp_path)) is False
+    monkeypatch.setenv("SPACE_ID", "caiorj2004/prototipo_tcc")
+    assert data_store.sincronizar(str(tmp_path)) is True
+    assert chamadas == ["caiorj2004/agrotec-dados"]

@@ -16,4 +16,4 @@ Workflow `.github/workflows/atualizar-dados.yml` (toda segunda, 06:17 UTC, ou ma
 
 Rodar localmente: `python -m coleta.atualizar --destino staging [--fonte cnpo caf mcdr ibge] [--cnpo-arquivos a.xlsx ...]`.
 
-Configuração manual (feita pelo dono): criar o dataset `caiorj2004/agrotec-dados` e o secret `HF_TOKEN` (token com escrita) no GitHub. Variável opcional `AGROTEC_DATASET`; no Space, `AGROTEC_DATASET=off` desativa a sincronização.
+Configuração manual (feita pelo dono): criar o dataset `caiorj2004/agrotec-dados` e o secret `HF_TOKEN` (token com escrita) no GitHub. Variável opcional `AGROTEC_DATASET`; no Space, `AGROTEC_DATASET=off` desativa a sincronização. Fora do Space o app usa `data/` do repositório; para usar os dados atualizados localmente, defina `AGROTEC_DATASET=caiorj2004/agrotec-dados`.

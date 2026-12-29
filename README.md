@@ -25,7 +25,7 @@ O dashboard é estruturado em uma aplicação multi-página (`dash.page_containe
    * Pirâmide etária do produtor e estrutura de mão de obra familiar.
    * Indicadores de uso da terra, mecanização (máquinas/tratores) e acesso a financiamento governamental.
 
-2. **IBGE 2024 (`/ibge`)**
+2. **IBGE PAM/PPM (`/ibge`)**
    * Indicadores recentes de valor da produção agrícola (Top culturas do DF).
    * Composição e efetivo do rebanho na pecuária local.
 
