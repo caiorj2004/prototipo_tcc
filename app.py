@@ -2,6 +2,10 @@ import dash
 from dash import html, dcc, Input, Output, State, callback_context
 import os
 
+# Dados atualizados automaticamente (dataset no Hugging Face); sem rede, usa data/ empacotado
+from data_store import sincronizar
+sincronizar()
+
 # Configuração de scripts e fontes externas
 external_scripts = [{"src": "https://cdn.tailwindcss.com?plugins=forms,container-queries"}]
 external_stylesheets = [
@@ -154,7 +158,7 @@ sidebar = html.Aside(
             ]),
             dcc.Link(href="/ibge", className="text-emerald-100/80 hover:text-white hover:bg-emerald-900/60 px-3.5 py-2.5 flex items-center gap-3 text-sm font-medium transition-all rounded-xl", children=[
                 html.Span("data_exploration", className="material-symbols-outlined text-emerald-400 shrink-0"),
-                html.Span("IBGE 2024", className="sidebar-link-text whitespace-nowrap")
+                html.Span("IBGE PAM/PPM", className="sidebar-link-text whitespace-nowrap")
             ]),
             dcc.Link(href="/cnpo", className="text-emerald-100/80 hover:text-white hover:bg-emerald-900/60 px-3.5 py-2.5 flex items-center gap-3 text-sm font-medium transition-all rounded-xl", children=[
                 html.Span("eco", className="material-symbols-outlined text-emerald-400 shrink-0"),
@@ -259,7 +263,7 @@ modal_ajuda = html.Div(
                             html.H3("Bases de Dados Governamentais Integradas", className="text-base font-bold text-emerald-900 dark:text-emerald-400 mb-3"),
                             html.Ul(className="space-y-2 pl-2 list-disc list-inside text-slate-600 dark:text-slate-400", children=[
                                 html.Li([html.Strong("Censo Agro 2017 (IBGE): "), "Perfil demográfico, uso do solo, mecanização e financiamento."]),
-                                html.Li([html.Strong("IBGE 2024: "), "Estimativas de produção agrícola (PAM) e pecuária (PPM)."]),
+                                html.Li([html.Strong("IBGE (PAM/PPM): "), "Estimativas de produção agrícola (PAM) e pecuária (PPM)."]),
                                 html.Li([html.Strong("CNPO (MAPA): "), "Cadastro Nacional de Produtores Orgânicos e escopos."]),
                                 html.Li([html.Strong("CAF (MDA): "), "Cadastro Nacional da Agricultura Familiar, gênero, jovens e renda."]),
                                 html.Li([html.Strong("Crédito Rural (BCB/MCDR): "), "Matriz de crédito por modalidade e instituição financeira."]),

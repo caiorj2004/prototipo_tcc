@@ -8,10 +8,12 @@ import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from data_pipeline_cnpo import load_cnpo_data
 from components import render_chart_footer
+from periodos import periodo_mensal
 
 dash.register_page(__name__, path='/cnpo', name='Produtores Orgânicos')
 
 df_cnpo = load_cnpo_data()
+PERIODO = periodo_mensal([df_cnpo], 'ANO_REFERÊNCIA', 'MÊS_REFERÊNCIA')
 
 if 'CIDADE' in df_cnpo.columns and not df_cnpo.empty:
     cidades = sorted([c for c in df_cnpo['CIDADE'].unique() if c])
@@ -114,7 +116,7 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
             html.Div(className="min-h-[350px] relative bg-surface-container-low/30 rounded-lg p-2 mb-4", children=[
                 dcc.Graph(id='cnpo-atividades-bar', style={'height': '350px', 'width': '100%'})
             ]),
-            render_chart_footer(source="MAPA / CNPO", ref_date="Posição mensal (2017–2025)", note="Ranking de culturas em conformidade orgânica.", download_id="btn-download-cnpo-atividades")
+            render_chart_footer(source="MAPA / CNPO", ref_date=PERIODO, note="Ranking de culturas em conformidade orgânica.", download_id="btn-download-cnpo-atividades")
         ]),
         
         # Gráfico 2: Tipos de Entidade (Donut)
@@ -129,7 +131,7 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
             html.Div(className="min-h-[350px] relative bg-surface-container-low/30 rounded-lg p-2 mb-4", children=[
                 dcc.Graph(id='cnpo-entidades-pie', style={'height': '350px', 'width': '100%'})
             ]),
-            render_chart_footer(source="MAPA / CNPO", ref_date="Posição mensal (2017–2025)", note="Contagem por tipo de certificadora (OCS/OPAC).", download_id="btn-download-cnpo-entidades-pie")
+            render_chart_footer(source="MAPA / CNPO", ref_date=PERIODO, note="Contagem por tipo de certificadora (OCS/OPAC).", download_id="btn-download-cnpo-entidades-pie")
         ])
     ]),
     
@@ -142,12 +144,12 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
             ])
         ]),
         html.Div(id='cnpo-entidades-table-container', className="mb-4"),
-        render_chart_footer(source="MAPA / CNPO", ref_date="Posição mensal (2017–2025)", note="Tabela completa de produtores orgânicos no DF.", download_id="btn-download-cnpo-tabela")
+        render_chart_footer(source="MAPA / CNPO", ref_date=PERIODO, note="Tabela completa de produtores orgânicos no DF.", download_id="btn-download-cnpo-tabela")
     ])
 ])
 
 def posicao_cnpo(df, ano, mes):
-    """O CNPO publica uma posição mensal (cadastro vigente no mês): são 108 posições de 2017 a 2025
+    """O CNPO publica uma posição mensal (cadastro vigente no mês): são dezenas de posições
     com as mesmas entidades repetidas. Somar meses contaria cada entidade dezenas de vezes, então
     o filtro devolve UMA posição: a escolhida ou, com 'Mais recente' (ALL), a última disponível."""
     dff = df
