@@ -74,7 +74,9 @@ def baixar(sess=None):
 
 def atualizar(destino, sess=None):
     novo, bruto = tratar(baixar(sess))
-    anterior = ler_parquet(os.path.join(destino, ARQUIVO)) or ler_parquet(os.path.join(destino, ARQUIVO_LEGADO))
+    anterior = ler_parquet(os.path.join(destino, ARQUIVO))
+    if anterior is None:
+        anterior = ler_parquet(os.path.join(destino, ARQUIVO_LEGADO))
     if anterior is not None:
         # trava de segurança: a base nunca deve encolher de forma relevante nem perder anos
         if not set(anterior["Ano"].astype(int)) <= set(novo["Ano"]):

@@ -9,11 +9,14 @@ import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from data_pipeline_caf import load_caf_data
 from components import render_chart_footer, VIRIDIS_PALETTE
+from periodos import periodo_mensal
 
 dash.register_page(__name__, path='/caf', name='CAF')
 
 # Carregar os dados reais otimizados em Parquet
 dados_caf = load_caf_data()
+PERIODO = periodo_mensal([dados_caf.get('pf')], 'ANO', 'MES')
+PERIODO_RENDA = periodo_mensal([dados_caf.get('renda_valor')], 'ANO', 'MES', 'Posição semestral')
 
 meses_nomes = {
     '1': 'Janeiro', '2': 'Fevereiro', '3': 'Março', '4': 'Abril',
@@ -101,14 +104,14 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
             html.Div(className="flex-1 min-h-[300px] mb-2", children=[
                 dcc.Graph(id='caf-fig-geral', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="MDA / CAF", ref_date="Posição mensal (2025–2026)", note="Total de cadastros no DF.", download_id="btn-download-caf-geral")
+            render_chart_footer(source="MDA / CAF", ref_date=PERIODO, note="Total de cadastros no DF.", download_id="btn-download-caf-geral")
         ]),
         html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding flex flex-col shadow-sm", children=[
             html.H3("Caracterização: Minorias e Assentados", className="font-bold text-slate-900 dark:text-white mb-2"),
             html.Div(className="flex-1 min-h-[300px] mb-2", children=[
                 dcc.Graph(id='caf-fig-carac', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="MDA / CAF", ref_date="Posição mensal (2025–2026)", note="Perfil dos produtores inscritos.", download_id="btn-download-caf-carac")
+            render_chart_footer(source="MDA / CAF", ref_date=PERIODO, note="Perfil dos produtores inscritos.", download_id="btn-download-caf-carac")
         ])
     ]),
     
@@ -119,21 +122,21 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
             html.Div(className="flex-1 min-h-[250px] mb-2", children=[
                 dcc.Graph(id='caf-fig-genero-global', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="MDA / CAF", ref_date="Posição mensal (2025–2026)", note="Distribuição por gênero.", download_id="btn-download-caf-genero")
+            render_chart_footer(source="MDA / CAF", ref_date=PERIODO, note="Distribuição por gênero.", download_id="btn-download-caf-genero")
         ]),
         html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding flex flex-col shadow-sm", children=[
             html.H3("Distribuição de Jovens (16-29)", className="font-bold text-slate-900 dark:text-white mb-2 text-center text-sm"),
             html.Div(className="flex-1 min-h-[250px] mb-2", children=[
                 dcc.Graph(id='caf-fig-genero-jovens', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="MDA / CAF", ref_date="Posição mensal (2025–2026)", note="Jovens produtores rurais.", download_id="btn-download-caf-jovens")
+            render_chart_footer(source="MDA / CAF", ref_date=PERIODO, note="Jovens produtores rurais.", download_id="btn-download-caf-jovens")
         ]),
         html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding flex flex-col shadow-sm", children=[
             html.H3("Áreas de Atividade", className="font-bold text-slate-900 dark:text-white mb-2 text-center text-sm"),
             html.Div(className="flex-1 min-h-[250px] mb-2", children=[
                 dcc.Graph(id='caf-fig-atividade', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="MDA / CAF", ref_date="Posição mensal (2025–2026)", note="Segmentos de atividade agrícola.", download_id="btn-download-caf-atividade")
+            render_chart_footer(source="MDA / CAF", ref_date=PERIODO, note="Segmentos de atividade agrícola.", download_id="btn-download-caf-atividade")
         ])
     ]),
     
@@ -144,12 +147,12 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
             html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding flex flex-col overflow-hidden shadow-sm", children=[
                 html.H3("Pessoas Jurídicas Registradas", className="font-bold text-slate-900 dark:text-white mb-4"),
                 html.Div(id='caf-table-pj', className="mb-4"),
-                render_chart_footer(source="MDA / CAF", ref_date="Posição mensal (2025–2026)", note="Cooperativas e associações rurais.", download_id="btn-download-caf-pj")
+                render_chart_footer(source="MDA / CAF", ref_date=PERIODO, note="Cooperativas e associações rurais.", download_id="btn-download-caf-pj")
             ]),
             html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding flex flex-col overflow-hidden shadow-sm", children=[
                 html.H3("Entidades Emissoras", className="font-bold text-slate-900 dark:text-white mb-4"),
                 html.Div(id='caf-table-entidade', className="mb-4"),
-                render_chart_footer(source="MDA / CAF", ref_date="Posição mensal (2025–2026)", note="Entidades autorizadas a emitir o CAF no DF.", download_id="btn-download-caf-entidades")
+                render_chart_footer(source="MDA / CAF", ref_date=PERIODO, note="Entidades autorizadas a emitir o CAF no DF.", download_id="btn-download-caf-entidades")
             ])
         ])
     ]),
@@ -181,14 +184,14 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
             html.Div(className="flex-1 min-h-[350px] mb-2", children=[
                 dcc.Graph(id='caf-fig-renda-valor-total', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="MDA / CAF Renda", ref_date="Posição mensal (2025–2026)", note="Ranking pelo valor de produção; passe o mouse para ver as UFPAs.", download_id="btn-download-caf-renda-valor")
+            render_chart_footer(source="MDA / CAF Renda", ref_date=PERIODO_RENDA, note="Ranking pelo valor de produção; passe o mouse para ver as UFPAs.", download_id="btn-download-caf-renda-valor")
         ]),
         html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding flex flex-col shadow-sm", children=[
             html.H3("Produção total (R$): 10 produtos com mais UFPAs", className="font-bold text-slate-900 dark:text-white mb-2"),
             html.Div(className="flex-1 min-h-[350px] mb-2", children=[
                 dcc.Graph(id='caf-fig-renda-qtd-total', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="MDA / CAF Renda", ref_date="Posição mensal (2025–2026)", note="Ranking pelo número de UFPAs com produção do produto.", download_id="btn-download-caf-renda-qtd")
+            render_chart_footer(source="MDA / CAF Renda", ref_date=PERIODO_RENDA, note="Ranking pelo número de UFPAs com produção do produto.", download_id="btn-download-caf-renda-qtd")
         ])
     ]),
     
@@ -199,14 +202,14 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
             html.Div(className="flex-1 min-h-[350px] mb-2", children=[
                 dcc.Graph(id='caf-fig-renda-valor-percapita', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="MDA / CAF Renda", ref_date="Posição mensal (2025–2026)", note="Produção total ÷ UFPAs com produção (valor por unidade familiar, não por pessoa).", download_id="btn-download-caf-renda-valor-percapita")
+            render_chart_footer(source="MDA / CAF Renda", ref_date=PERIODO_RENDA, note="Produção total ÷ UFPAs com produção (valor por unidade familiar, não por pessoa).", download_id="btn-download-caf-renda-valor-percapita")
         ]),
         html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm flex flex-col", children=[
             html.H3("Produção por UFPA (R$): 10 produtos com mais UFPAs", className="font-bold text-slate-900 dark:text-white mb-2 text-sm"),
             html.Div(className="flex-1 min-h-[350px] mb-2", children=[
                 dcc.Graph(id='caf-fig-renda-qtd-percapita', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="MDA / CAF Renda", ref_date="Posição mensal (2025–2026)", note="Produção total ÷ UFPAs com produção, entre os produtos com mais UFPAs.", download_id="btn-download-caf-renda-qtd-percapita")
+            render_chart_footer(source="MDA / CAF Renda", ref_date=PERIODO_RENDA, note="Produção total ÷ UFPAs com produção, entre os produtos com mais UFPAs.", download_id="btn-download-caf-renda-qtd-percapita")
         ])
     ])
 ])

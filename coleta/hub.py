@@ -20,12 +20,15 @@ def baixar(destino, repo, semente=None):
     """Baixa o estado atual do dataset para `destino`. Se o dataset ainda não existir/estiver vazio,
     parte dos Parquet que já estão no repositório de código (`semente`, normalmente `data/`)."""
     os.makedirs(destino, exist_ok=True)
+    from huggingface_hub import snapshot_download
+    from huggingface_hub.errors import RepositoryNotFoundError
     try:
-        from huggingface_hub import snapshot_download
         snapshot_download(repo, repo_type="dataset", local_dir=destino, allow_patterns=PADROES,
                           token=os.environ.get("HF_TOKEN"))
-    except Exception as e:  # dataset novo (404) ou rede: começa da semente
-        print(f"[hub] sem estado remoto ({type(e).__name__}); usando a semente")
+    except RepositoryNotFoundError:
+        # só o dataset inexistente leva à semente. Falha de rede tem de interromper: seguir com a semente
+        # publicaria por cima do dataset uma base mais antiga.
+        print("[hub] dataset ainda não existe; usando a semente")
     if semente and not glob.glob(os.path.join(destino, "*.parquet")):
         for p in glob.glob(os.path.join(semente, "*.parquet")):
             shutil.copy2(p, destino)
@@ -33,20 +36,28 @@ def baixar(destino, repo, semente=None):
     return destino
 
 
+def _parquets(api, repo):
+    """{arquivo: hash} dos Parquet publicados."""
+    info = api.repo_info(repo, repo_type="dataset", files_metadata=True)
+    return {s.rfilename: (s.lfs.sha256 if s.lfs else s.blob_id)
+            for s in info.siblings if s.rfilename.endswith(".parquet")}
+
+
 def publicar(pasta, repo, space=None, mensagem="Atualização automática dos dados", criar=False, simular=False):
-    """Envia `pasta` ao dataset. upload_folder só cria commit se algum arquivo mudou."""
+    """Envia `pasta` ao dataset e reinicia o Space só se algum Parquet mudou (o manifesto muda a cada execução)."""
     if simular:
         print(f"[hub] simulação: enviaria {sorted(os.listdir(pasta))} para {repo}")
         return False
     api = _api()
     if criar:
         api.create_repo(repo, repo_type="dataset", exist_ok=True)
-    antes = api.repo_info(repo, repo_type="dataset").sha
+    antes = _parquets(api, repo)
     api.upload_folder(folder_path=pasta, repo_id=repo, repo_type="dataset",
                       allow_patterns=PADROES, commit_message=mensagem)
-    depois = api.repo_info(repo, repo_type="dataset").sha
+    depois = _parquets(api, repo)
     mudou = antes != depois
-    print(f"[hub] {repo}: {'novo commit ' + depois[:8] if mudou else 'sem mudanças'}")
+    alterados = sorted(k for k in depois if depois[k] != antes.get(k))
+    print(f"[hub] {repo}: {len(alterados)} arquivo(s) de dados alterado(s) {alterados}")
     if mudou and space:
         api.restart_space(space)
         print(f"[hub] Space {space} reiniciado")

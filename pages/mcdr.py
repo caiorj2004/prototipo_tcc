@@ -9,10 +9,12 @@ import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from data_pipeline_mcdr import load_mcdr_data
 from components import render_chart_footer
+from periodos import periodo_anual
 
 dash.register_page(__name__, path='/credito-rural', name='Crédito Rural (MCDR)')
 
 df_mcdr = load_mcdr_data()
+PERIODO = periodo_anual(df_mcdr, 'ANO', 'mcdr')
 
 anos_options = [{'label': 'Todos', 'value': 'ALL'}]
 if not df_mcdr.empty and 'ANO' in df_mcdr.columns:
@@ -56,14 +58,14 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
             html.Div(className="flex-1 min-h-[300px] mb-2", children=[
                 dcc.Graph(id='mcdr-finalidade-pie', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="BCB / MCDR", ref_date="2024", note="Finalidade do crédito contratado.", download_id="btn-download-mcdr-finalidade")
+            render_chart_footer(source="BCB / MCDR", ref_date=PERIODO, note="Finalidade do crédito contratado.", download_id="btn-download-mcdr-finalidade")
         ]),
         html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding flex flex-col shadow-sm", children=[
             html.H3("Concentração Bancária (Top 15 Instituições)", className="font-bold text-slate-900 dark:text-white mb-2"),
             html.Div(className="flex-1 min-h-[300px] mb-2", children=[
                 dcc.Graph(id='mcdr-if-bar', style={'height': '100%', 'width': '100%'})
             ]),
-            render_chart_footer(source="BCB / MCDR", ref_date="2024", note="Volume por Instituição Financeira.", download_id="btn-download-mcdr-if")
+            render_chart_footer(source="BCB / MCDR", ref_date=PERIODO, note="Volume por Instituição Financeira.", download_id="btn-download-mcdr-if")
         ])
     ]),
     
@@ -73,7 +75,7 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
         html.Div(className="flex-1 min-h-[350px] mb-2", children=[
             dcc.Graph(id='mcdr-cat-bar', style={'height': '100%', 'width': '100%'})
         ]),
-        render_chart_footer(source="BCB / MCDR", ref_date="2024", note="Segmento de categoria e ramo produtivo.", download_id="btn-download-mcdr-cat")
+        render_chart_footer(source="BCB / MCDR", ref_date=PERIODO, note="Segmento de categoria e ramo produtivo.", download_id="btn-download-mcdr-cat")
     ]),
     
     # Linha 3: Dispersão (Capital vs Área)
@@ -82,7 +84,7 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
         html.Div(className="flex-1 min-h-[450px] mb-2", children=[
             dcc.Graph(id='mcdr-disp-scatter', style={'height': '100%', 'width': '100%'})
         ]),
-        render_chart_footer(source="BCB / MCDR", ref_date="2024", note="Relação entre área financiada e montante total contratado.", download_id="btn-download-mcdr-disp")
+        render_chart_footer(source="BCB / MCDR", ref_date=PERIODO, note="Relação entre área financiada e montante total contratado.", download_id="btn-download-mcdr-disp")
     ])
 ])
 

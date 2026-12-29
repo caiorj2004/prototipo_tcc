@@ -9,7 +9,7 @@ Workflow `.github/workflows/atualizar-dados.yml` (toda segunda, 06:17 UTC, ou ma
 
 | Fonte | Origem | Frequência | Observação |
 |---|---|---|---|
-| CNPO | MAPA (`cnpo-mapa-DD-MM-AAAA.xlsx`) | mensal | só o arquivo mais recente é publicado: meses não coletados se perdem. Colunas pessoais (nome, CPF/CNPJ, contato) são descartadas. |
+| CNPO | MAPA (`cnpo-mapa-DD-MM-AAAA.xlsx`) | mensal | meses faltantes são buscados no "Histórico do CNPO por ano" (zips semestrais). Colunas pessoais (nome, CPF/CNPJ, contato) são descartadas. |
 | CAF | MDA/transparência | mensal (RENDA semestral) | mês de referência = mês anterior à data de extração; layout anterior a ago/2025 é ignorado. |
 | MCDR | BCB Olinda SICOR | mensal | valores antigos podem ser revisados pelo BCB; 2026 é ano parcial. |
 | IBGE PAM/PPM | SIDRA 5457 / 3939 | anual | app mostra o ano mais recente. |
