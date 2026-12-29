@@ -75,9 +75,9 @@ def fig_ranking(d, ano, comp, fmt, titulo_x, log=False):
     texto = [f"{fmt(v)}  ({d['Variacao'].iloc[i]})" if tem else fmt(v) for i, v in enumerate(d['Valor'])]
     fig.add_bar(y=d['Produto'], x=d['Valor'], orientation='h', name=str(ano), marker_color=COR_ANO, text=texto,
                 textposition='outside', cliponaxis=False, hovertemplate='%{y}, ' + str(ano) + ': %{text}<extra></extra>')
-    fig.update_layout(barmode='group', bargap=0.25, margin=dict(t=30, l=10, r=190 if tem else 80, b=10), height=440,
+    fig.update_layout(barmode='group', bargap=0.25, margin=dict(t=60 if tem else 20, l=10, r=190 if tem else 80, b=10), height=440,
                       paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', font=FONTE, separators=",.",
-                      showlegend=tem, legend=dict(orientation='h', y=1.08, x=0, traceorder='reversed'),
+                      showlegend=tem, legend=dict(orientation='h', y=1.01, yanchor='bottom', x=0, traceorder='reversed'),
                       yaxis=dict(automargin=True), xaxis=dict(title=titulo_x, showgrid=False, showticklabels=False))
     if log:
         fig.update_xaxes(type='log')
