@@ -1,3 +1,5 @@
+import textwrap
+
 import dash
 from dash import html, dcc, dash_table, callback, Input, Output, State
 import plotly.graph_objects as go
@@ -357,7 +359,13 @@ def update_gerais(ano, mes):
         cols_ignore = ['UF', 'IBGE', 'TOTAL', 'ANO', 'MES']
         cols_metrics = [c for c in df_atividade.columns if c not in cols_ignore and 'MUNIC' not in c.upper()]
         vals = df_atividade[cols_metrics].sum(numeric_only=True).sort_values(ascending=False)
-        fig_atividade.add_trace(go.Bar(x=vals.index, y=vals.values, marker_color='#21908d'))
+        vals = vals.iloc[::-1]
+        # rótulos longos: barras horizontais, com quebra de linha
+        rotulos = ['<br>'.join(textwrap.wrap(str(c).capitalize(), 20)) for c in vals.index]
+        fig_atividade.add_trace(go.Bar(x=vals.values, y=rotulos, orientation='h', marker_color='#21908d', cliponaxis=False,
+                                       text=[f"{int(v):,}".replace(',', '.') for v in vals.values], textposition='outside'))
+        fig_atividade.update_layout(xaxis=dict(showticklabels=False, showgrid=False), yaxis=dict(automargin=True),
+                                    margin=dict(t=10, l=10, r=45, b=10))
         
     df_pj = filter_df(dados_caf.get('pj', pd.DataFrame()), ano, mes)
     if not df_pj.empty and 'TOTA ATIVOS' in df_pj.columns:

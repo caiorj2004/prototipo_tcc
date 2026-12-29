@@ -203,7 +203,7 @@ def update_cnpo_dashboard(cidade, ano, mes):
         color='Contagem',
         color_continuous_scale='Viridis'
     )
-    fig_bar.update_traces(textposition='outside')
+    fig_bar.update_traces(textposition='outside', cliponaxis=False)
     fig_bar.update_layout(
         margin=dict(t=10, l=10, r=40, b=10),
         paper_bgcolor='rgba(0,0,0,0)',

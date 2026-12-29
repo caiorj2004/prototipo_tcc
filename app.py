@@ -6,15 +6,14 @@ import os
 from data_store import sincronizar
 sincronizar()
 
-# Configuração de scripts e fontes externas
-external_scripts = [{"src": "https://cdn.tailwindcss.com?plugins=forms,container-queries"}]
+# Fontes externas (o Tailwind é carregado no index_string, antes da configuração do tema)
 external_stylesheets = [
     "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap",
     "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
 ]
 
 # INICIALIZAÇÃO MULTI-PAGE
-app = dash.Dash(__name__, use_pages=True, external_scripts=external_scripts, external_stylesheets=external_stylesheets)
+app = dash.Dash(__name__, use_pages=True, external_stylesheets=external_stylesheets)
 server = app.server  # usado pelo gunicorn: gunicorn app:server
 app.title = "AgroTec-DF | Painel de Inteligência para Agricultura Familiar"
 
@@ -27,6 +26,8 @@ app.index_string = '''
         <title>AgroTec-DF - Painel Analítico Institucional</title>
         {%favicon%}
         {%css%}
+        <!-- Tem de vir antes de tailwind.config: em {%scripts%} ele só carregaria no fim da página e o tema seria descartado -->
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
         <script>
           tailwind.config = {
             darkMode: "class",

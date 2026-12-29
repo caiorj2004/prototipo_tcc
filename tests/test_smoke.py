@@ -152,3 +152,10 @@ def test_incentivos_bayes():
     for aba in c.SECOES:
         assert c.troca_aba(aba) is not None
     assert c.filtra_seg(['Gama'], None) is not None
+
+
+def test_tailwind_carrega_antes_da_configuracao_do_tema():
+    import app as m
+    html = m.server.test_client().get('/').get_data(as_text=True)
+    assert html.count('cdn.tailwindcss.com') == 1
+    assert html.index('cdn.tailwindcss.com') < html.index('tailwind.config =')
