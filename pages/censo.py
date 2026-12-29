@@ -1,3 +1,5 @@
+import textwrap
+
 import dash
 from dash import html, dcc, callback, Input, Output, State
 import plotly.graph_objects as go
@@ -32,23 +34,29 @@ if not df_terra_geral.empty:
     ))
 fig_terra_geral.update_layout(margin=dict(t=10, b=10, l=10, r=10), showlegend=True, paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
 
+
+def fig_barras_45(df, cor, unidade='ha', titulo_y='Hectares', largura=24):
+    """Barras com rótulos a 45° (quebrados em linhas) e o valor sobre cada barra."""
+    fig = go.Figure()
+    if not df.empty:
+        rotulos = ['<br>'.join(textwrap.wrap(str(r), largura)) for r in df.iloc[:, 0]]
+        valores = df.iloc[:, 1]
+        fig.add_trace(go.Bar(x=rotulos, y=valores, customdata=df.iloc[:, 0], marker_color=cor, width=0.6, cliponaxis=False,
+                             text=[f"{int(v):,}".replace(',', '.') for v in valores], textposition='outside',
+                             hovertemplate='%{customdata}: %{text} ' + unidade + '<extra></extra>'))
+    fig.update_layout(margin=dict(t=30, b=10, l=10, r=20), showlegend=False, separators=',.', font=dict(family='Public Sans'),
+                      paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
+                      xaxis=dict(tickangle=-45, automargin=True),
+                      yaxis=dict(title=titulo_y, tickformat=',.0f', automargin=True, gridcolor='rgba(148,163,184,0.25)'))
+    return fig
+
+
 df_terra_matas = get_df('Terra - Matas')
-fig_terra_matas = go.Figure()
-if not df_terra_matas.empty:
-    fig_terra_matas.add_trace(go.Bar(x=df_terra_matas.iloc[:,0], y=df_terra_matas.iloc[:,1], marker_color='#21908d'))
-fig_terra_matas.update_layout(margin=dict(t=10, b=10, l=10, r=10), showlegend=False, paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
-
+fig_terra_matas = fig_barras_45(df_terra_matas, '#21908d')
 df_terra_past = get_df('Terra - Pastagem')
-fig_terra_past = go.Figure()
-if not df_terra_past.empty:
-    fig_terra_past.add_trace(go.Bar(x=df_terra_past.iloc[:,0], y=df_terra_past.iloc[:,1], marker_color='#3b528b'))
-fig_terra_past.update_layout(margin=dict(t=10, b=10, l=10, r=10), showlegend=False, paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
-
+fig_terra_past = fig_barras_45(df_terra_past, '#3b528b')
 df_terra_lav = get_df('Terra - Lavoura')
-fig_terra_lav = go.Figure()
-if not df_terra_lav.empty:
-    fig_terra_lav.add_trace(go.Bar(x=df_terra_lav.iloc[:,0], y=df_terra_lav.iloc[:,1], marker_color='#5dc963'))
-fig_terra_lav.update_layout(margin=dict(t=10, b=10, l=10, r=10), showlegend=False, paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
+fig_terra_lav = fig_barras_45(df_terra_lav, '#5dc963')
 
 # Mecanização
 df_maq_qtd = get_df('Máquinas - Qtd')
@@ -77,10 +85,7 @@ if not df_fin_gov.empty:
 fig_fin_gov.update_layout(margin=dict(t=10, b=10, l=10, r=10), paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
 
 df_fin_fin = get_df('Financiamento - Finalidade')
-fig_fin_fin = go.Figure()
-if not df_fin_fin.empty:
-    fig_fin_fin.add_trace(go.Bar(x=df_fin_fin.iloc[:,0], y=df_fin_fin.iloc[:,1], marker_color='#21908d'))
-fig_fin_fin.update_layout(margin=dict(t=10, b=10, l=10, r=10), showlegend=False, paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
+fig_fin_fin = fig_barras_45(df_fin_fin, '#21908d', 'estabelecimentos', 'Estabelecimentos', 15)
 
 # Perfil e Mão de Obra
 df_perfil_sexo = get_df('Perfil - Sexo')
@@ -256,39 +261,29 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
         ])
     ]),
     
-    # Seção: USO DA TERRA (Cartões Granulares Independentes)
+    # Seção: USO DA TERRA (2 x 2, para os rótulos longos caberem)
     html.Div(className="w-full mb-8", children=[
         html.H2("Uso da Terra", className="text-xl font-bold text-primary mb-4"),
         html.Div(className="grid grid-cols-1 xl:grid-cols-2 gap-6 w-full mb-6", children=[
             html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm flex flex-col", children=[
                 html.H3("Distribuição em Hectares", className="font-bold text-slate-900 dark:text-white mb-2 text-sm"),
-                html.Div(className="flex-1 min-h-[300px] mb-2", children=[
-                    dcc.Graph(figure=fig_terra_geral, style={'height': '100%', 'width': '100%'})
-                ]),
+                dcc.Graph(figure=fig_terra_geral, style={'height': '460px', 'width': '100%'}),
                 render_chart_footer(source="IBGE / Censo Agro 2017", ref_date="2017", note="Área total em hectares.", download_id="btn-download-censo-terra-geral")
             ]),
-            html.Div(className="grid grid-cols-1 md:grid-cols-3 gap-4", children=[
-                html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex flex-col", children=[
-                    html.H3("Matas ou Florestas", className="text-xs font-bold text-center mb-2 text-slate-700 dark:text-slate-300"),
-                    html.Div(className="flex-1 min-h-[200px] mb-2", children=[
-                        dcc.Graph(figure=fig_terra_matas, style={'height': '100%', 'width': '100%'})
-                    ]),
-                    render_chart_footer(source="IBGE", ref_date="2017", note="Matas preservadas.", download_id="btn-download-censo-terra-matas")
-                ]),
-                html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex flex-col", children=[
-                    html.H3("Pastagens", className="text-xs font-bold text-center mb-2 text-slate-700 dark:text-slate-300"),
-                    html.Div(className="flex-1 min-h-[200px] mb-2", children=[
-                        dcc.Graph(figure=fig_terra_past, style={'height': '100%', 'width': '100%'})
-                    ]),
-                    render_chart_footer(source="IBGE", ref_date="2017", note="Pastagens rurais.", download_id="btn-download-censo-terra-pastagem")
-                ]),
-                html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm flex flex-col", children=[
-                    html.H3("Lavouras", className="text-xs font-bold text-center mb-2 text-slate-700 dark:text-slate-300"),
-                    html.Div(className="flex-1 min-h-[200px] mb-2", children=[
-                        dcc.Graph(figure=fig_terra_lav, style={'height': '100%', 'width': '100%'})
-                    ]),
-                    render_chart_footer(source="IBGE", ref_date="2017", note="Área de lavouras.", download_id="btn-download-censo-terra-lavouras")
-                ])
+            html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm flex flex-col", children=[
+                html.H3("Matas ou Florestas", className="font-bold text-slate-900 dark:text-white mb-2 text-sm"),
+                dcc.Graph(figure=fig_terra_matas, style={'height': '460px', 'width': '100%'}),
+                render_chart_footer(source="IBGE / Censo Agro 2017", ref_date="2017", note="Área de matas e florestas em hectares.", download_id="btn-download-censo-terra-matas")
+            ]),
+            html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm flex flex-col", children=[
+                html.H3("Pastagens", className="font-bold text-slate-900 dark:text-white mb-2 text-sm"),
+                dcc.Graph(figure=fig_terra_past, style={'height': '460px', 'width': '100%'}),
+                render_chart_footer(source="IBGE / Censo Agro 2017", ref_date="2017", note="Área de pastagens em hectares.", download_id="btn-download-censo-terra-pastagem")
+            ]),
+            html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm flex flex-col", children=[
+                html.H3("Lavouras", className="font-bold text-slate-900 dark:text-white mb-2 text-sm"),
+                dcc.Graph(figure=fig_terra_lav, style={'height': '460px', 'width': '100%'}),
+                render_chart_footer(source="IBGE / Censo Agro 2017", ref_date="2017", note="Área de lavouras em hectares.", download_id="btn-download-censo-terra-lavouras")
             ])
         ])
     ]),
@@ -334,7 +329,7 @@ layout = html.Div(className="w-full p-6 md:p-8 bg-background font-public-sans", 
             ]),
             html.Div(className="bg-surface-container-lowest border border-outline-variant rounded-xl p-card-padding shadow-sm flex flex-col", children=[
                 html.H3("Finalidade do Financiamento", className="font-bold text-slate-900 dark:text-white mb-2 text-center text-sm"),
-                html.Div(className="flex-1 min-h-[250px] mb-2", children=[
+                html.Div(className="flex-1 h-[360px] mb-2", children=[
                     dcc.Graph(figure=fig_fin_fin, style={'height': '100%', 'width': '100%'})
                 ]),
                 render_chart_footer(source="IBGE", ref_date="2017", note="Destinação dos recursos.", download_id="btn-download-censo-fin-finalidade")
